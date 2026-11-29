@@ -1,13 +1,15 @@
 {
   "name": "@lunganlungpg/rabi-crop-doctor",
   "version": "1.0.2",
-  "description": "Zero-dependency offline plant pathology image feature extractor and ML/ANN classifier bundle for Indian Rabi crops (Wheat, Mustard, Chickpea, Potato).",
+  "description": "Gemini Vision multi-model plant pathology analyzer, fungal weather-risk engine, and bilingual ICAR/KVK Rabi crop disease surveillance toolkit for Indian farmers.",
   "main": "index.js",
   "files": [
     "index.js",
-    "web/js/feature_extractor.js",
-    "web/js/inference_engine.js",
-    "models/android_models.json",
+    "web/js/ai_vision.js",
+    "web/js/weather_risk.js",
+    "web/js/pdi_chart.js",
+    "web/js/history_store.js",
+    "web/js/rabi_data.js",
     "data/rabi_crops_knowledge.json",
     "data/rabi_field_incidence_india.csv",
     "README.md",
@@ -15,8 +17,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node -e \"const pkg = require('./index.js'); console.log('Classes:', pkg.getClasses().length, 'Features:', pkg.FEATURE_NAMES.length)\"",
-    "check": "node --check index.js && node --check web/js/feature_extractor.js && node --check web/js/inference_engine.js && node --check web/js/ai_vision.js && node --check web/js/app.js"
+    "test": "node -e \"const pkg = require('./index.js'); console.log('Classes:', pkg.getClasses().length, 'DefaultAI:', pkg.DEFAULT_MODEL_ID, 'IncidenceRows:', pkg.loadIncidenceData().length)\"",
+    "check": "node --check index.js && node --check web/js/ai_vision.js && node --check web/js/rabi_data.js && node --check web/js/weather_risk.js && node --check web/js/pdi_chart.js && node --check web/js/history_store.js && node --check web/js/app.js"
   },
   "repository": {
     "type": "git",

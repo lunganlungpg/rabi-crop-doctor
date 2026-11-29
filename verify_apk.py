@@ -43,16 +43,22 @@ def main():
         "classes.dex",
         "resources.arsc",
         "assets/index.html",
+        "assets/manifest.json",
+        "assets/sw.js",
         "assets/styles/app.css",
-        "assets/js/feature_extractor.js",
-        "assets/js/inference_engine.js",
-        "assets/js/models_data.js",
+        "assets/img/hero_rabi_banner.jpg",
+        "assets/img/survey_empty_art.jpg",
+        "assets/js/rabi_data.js",
+        "assets/js/d3.min.js",
+        "assets/js/pdi_chart.js",
         "assets/js/ai_vision.js",
+        "assets/js/weather_risk.js",
+        "assets/js/history_store.js",
         "assets/js/app.js",
         "res/drawable/ic_launcher.xml",
         "res/mipmap-anydpi-v26/ic_launcher.xml",
     ]
-    print("\n[1] Checking embedded offline ML/ANN web assets & Android entries:")
+    print("\n[1] Checking embedded Gemini AI WebView assets & Android entries:")
     with zipfile.ZipFile(APK_PATH, "r") as z:
         names = set(z.namelist())
         for req in required:

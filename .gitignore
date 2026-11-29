@@ -3,6 +3,11 @@ __pycache__/
 *.pyo
 .DS_Store
 Thumbs.db
+.gradle/
+build/
+app/build/
+.build-outputs/
+local.properties
 android_build/build/
 *.idsig
 *.log
@@ -11,4 +16,3 @@ models/kaggle_20k/
 data/raw_images/
 data/kaggle_20k_crop_disease_images/
 android_build/debug.keystore
-android_build/build/
