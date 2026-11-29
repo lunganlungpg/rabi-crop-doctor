@@ -44,55 +44,68 @@
 
   const UI_TEXT = {
     en: {
+      heroCam: "Check My Crop",
+      how1: "Take photo",
+      how2: "AI checks",
+      how3: "Get cure",
+      aiAdvanced: "Advanced: choose AI models",
+      listen: "Listen to advice",
+      listenStop: "Stop",
+      verdictHealthy: "Your crop looks healthy",
+      verdictMild: "Small disease found",
+      verdictSevere: "Serious disease — act now",
+      verdictUnknown: "Leaf not clear — take photo again",
+      verdictWait: "Checking your leaf…",
+      verdictLevel: "Disease level",
       appTitle: "Rabi Crop Doctor",
-      appSub: "Gemini AI Agronomy & Leaf Pathology",
+      appSub: "Your crop health helper",
       langBtn: "हिन्दी",
-      heroKicker: "Gemini AI Vision Lab",
-      heroHeading: "Instant Leaf Pathology & IPM Care",
+      heroKicker: "Namaste, Farmer!",
+      heroHeading: "Is your crop sick?",
       heroCaption:
-        "Snap any wheat, mustard, chickpea, or potato leaf for Gemini AI diagnosis & IPM care in seconds.",
-      step1: "Select Your Rabi Crop",
-      step2: "Capture or Upload Leaf Photo",
-      btnCam: "Take Photo",
+        "Take a photo of one leaf. Get the medicine advice in seconds.",
+      step1: "Which crop is it?",
+      step2: "Take a clear photo of the leaf",
+      btnCam: "Camera",
       btnGal: "Gallery",
-      torchTitle: "Camera Flashlight",
-      torchSubOff: "Assist for low-light leaf photos",
+      torchTitle: "Torch light",
+      torchSubOff: "Turn on if it is dark",
       torchSubOn: "Flashlight active — tap to turn off",
       torchSubUnavailable: "Flashlight unavailable on this device",
       torchOn: "ON",
       torchOff: "OFF",
       torchNa: "N/A",
-      samplesLbl: "Quick Test Samples",
-      aiTitle: "Gemini AI Vision",
+      samplesLbl: "Try with an example photo",
+      aiTitle: "AI Setup (one time)",
       aiEnable:
-        "Powered exclusively by Google Gemini Vision. Add your API key below to identify leaves, diseases, and pests.",
-      aiSummary: "API Key & Model Selection",
-      aiKeyLbl: "Your Gemini API Key (stored locally on this device)",
+        "The app uses Google Gemini AI to check leaves. Add your free AI key once — it stays only on this phone.",
+      aiSummary: "Add or change AI key",
+      aiKeyLbl: "Your Gemini AI key (saved only on this phone)",
       aiRemember: "Remember key on this device",
-      aiVerifyBtn: "Verify Key & Load Models",
+      aiVerifyBtn: "Check key",
       aiModelsLbl: "Select 1 or more AI models (multi-model consensus)",
       btnClearKey: "Clear",
-      aiGetKey: "Get API Key ↗",
+      aiGetKey: "Get free key ↗",
       btnAddModel: "+ Add",
       customModelPlaceholder: "Custom model ID (e.g. gemini-4-carbon)",
-      keyNeededTitle: "Gemini API Key Required",
+      keyNeededTitle: "One-time setup needed",
       keyNeededDesc:
-        "Enter your Gemini API key above to identify this leaf photo using Gemini AI Vision.",
-      btnFocusKey: "Enter Gemini API Key",
-      capOrig: "Captured Leaf — Gemini Vision Input",
-      aiAgree: "Gemini AI Consensus Confidence",
-      advisoryTitle: "Field Action & IPM Advisory",
-      addSurvey: "Add to Survey",
-      viewLab: "Gemini Lab",
-      recheckAi: "Re-analyze Photo with Gemini AI",
-      surveyTitle: "Plot Disease Incidence & PDI Calculator",
+        "To check your leaf, please add your free Gemini AI key first. You only do this once.",
+      btnFocusKey: "Add AI key now",
+      capOrig: "Your leaf photo",
+      aiAgree: "How sure is the AI?",
+      advisoryTitle: "What to do now",
+      addSurvey: "Save to my field",
+      viewLab: "AI details",
+      recheckAi: "Check this photo again",
+      surveyTitle: "My Field Health Report",
       surveyDesc:
-        "Inspect 5–20 leaves in a W-pattern across your plot to compute Disease Incidence (%) and Wheeler Percent Disease Index (PDI).",
-      stTotal: "Leaves Inspected",
-      stInc: "Disease Incidence",
-      stPdi: "Wheeler PDI",
-      btnDemo: "Load 8-Leaf Demo",
-      btnSnapshot: "Save Snapshot",
+        "Check 5–20 leaves from different places in your field. The app tells you how much of the field is sick.",
+      stTotal: "Leaves checked",
+      stInc: "Sick leaves",
+      stPdi: "Disease level",
+      btnDemo: "See example",
+      btnSnapshot: "Save today",
       btnCsv: "Export CSV",
       btnJson: "Export JSON",
       btnShare: "Share",
@@ -104,40 +117,40 @@
       legPdi: "Wheeler PDI (%)",
       legInc: "Incidence (%)",
       legEtl: "ETL 25%",
-      emptySurveyTitle: "Start Your Field Survey",
+      emptySurveyTitle: "Start checking your field",
       emptySurveyDesc:
-        'Scan leaves on the Scan tab and tap "Add to Survey", or load the 8-leaf demo dataset above.',
+        "Check a leaf, then tap \"Save to my field\". Or tap \"See example\" above.",
       aiLabTitle: "Gemini Multi-Model Comparison",
       aiLabSub:
         "Live per-model diagnosis, latency, confidence, and visual reasoning from your selected Gemini models.",
-      labEmptyTitle: "No Gemini Analysis Yet",
+      labEmptyTitle: "No AI check yet",
       labEmptyDesc:
-        "Capture a leaf photo or tap a quick test sample on the Scan tab to inspect live Gemini model responses.",
-      btnLabScan: "Go to Scan Leaf",
+        "Take a leaf photo on the Check tab to see the AI details here.",
+      btnLabScan: "Check a leaf",
       labActiveModels: "Selected Gemini Models",
       labActiveSub:
         "Select multiple Gemini models on the Scan tab to run parallel multi-model consensus diagnosis on every photo.",
       btnLabConfig: "Configure API Key & Models",
-      historyTitle: "Diagnosis History",
+      historyTitle: "My Past Checks",
       historyDesc:
-        "Your last 10 Gemini AI diagnoses are stored locally in IndexedDB. Tap any entry to inspect the full report without re-scanning.",
+        "Your last 10 leaf checks are saved on this phone. Tap any one to see it again.",
       btnClearHistory: "Clear History",
-      historyEmptyTitle: "No Saved Diagnoses Yet",
+      historyEmptyTitle: "No checks saved yet",
       historyEmptyDesc:
-        "Every completed Gemini AI leaf scan is automatically saved here (up to the 10 most recent) for instant offline browsing.",
-      btnHistoryScan: "Scan a Leaf",
-      guideHot: "India Rabi Disease Incidence Surveillance",
+        "Every leaf you check is saved here automatically, so you can see it again later — even without internet.",
+      btnHistoryScan: "Check a leaf",
+      guideHot: "Crop Disease Guide for India",
       thGuideState: "State",
       thGuideDisease: "Crop & Disease",
       thGuidePeak: "Peak",
       thGuideWeather: "Weather",
       thGuideInc: "Incidence",
       thGuidePdi: "PDI",
-      nav_scan: "Scan Leaf",
+      nav_scan: "Check",
       nav_history: "History",
-      nav_survey: "Survey",
-      nav_lab: "Gemini Lab",
-      nav_guide: "Rabi Guide",
+      nav_survey: "My Field",
+      nav_lab: "AI Lab",
+      nav_guide: "Guide",
       crop_all: "Auto Detect",
       crop_wheat: "Wheat",
       crop_mustard: "Mustard",
@@ -145,55 +158,68 @@
       crop_potato: "Potato",
     },
     hi: {
+      heroCam: "मेरी फसल जांचें",
+      how1: "फोटो लें",
+      how2: "AI जांचे",
+      how3: "इलाज पाएं",
+      aiAdvanced: "उन्नत: AI मॉडल चुनें",
+      listen: "सलाह सुनें",
+      listenStop: "रोकें",
+      verdictHealthy: "आपकी फसल स्वस्थ दिख रही है",
+      verdictMild: "हल्का रोग मिला है",
+      verdictSevere: "गंभीर रोग — तुरंत उपाय करें",
+      verdictUnknown: "पत्ती साफ नहीं — फिर से फोटो लें",
+      verdictWait: "आपकी पत्ती जांची जा रही है…",
+      verdictLevel: "रोग का स्तर",
       appTitle: "फसल मित्र (रबी डॉक्टर)",
-      appSub: "जेमिनी AI फसल रोग जांच व सलाह",
+      appSub: "आपकी फसल का सेहत साथी",
       langBtn: "English",
-      heroKicker: "जेमिनी AI विज़न प्रयोगशाला",
-      heroHeading: "तुरंत पत्ती रोग पहचान व सटीक सलाह",
+      heroKicker: "नमस्ते, किसान भाई!",
+      heroHeading: "क्या आपकी फसल बीमार है?",
       heroCaption:
-        "गेहूँ, सरसों, चना या आलू की पत्ती की फोटो लें और सेकंडों में जेमिनी AI जांच व IPM सलाह पाएं।",
-      step1: "अपनी रबी फसल चुनें",
-      step2: "पत्ती की फोटो लें या चुनें",
-      btnCam: "कैमरा खोलें",
-      btnGal: "गैलरी चुनें",
-      torchTitle: "कैमरा फ्लैशलाइट",
-      torchSubOff: "कम रोशनी में पत्ती की साफ फोटो के लिए",
+        "एक पत्ती की फोटो लें। कुछ ही सेकंड में दवा और उपाय जानें।",
+      step1: "कौन सी फसल है?",
+      step2: "पत्ती की साफ फोटो लें",
+      btnCam: "कैमरा",
+      btnGal: "गैलरी",
+      torchTitle: "टॉर्च लाइट",
+      torchSubOff: "अंधेरा हो तो चालू करें",
       torchSubOn: "फ्लैशलाइट चालू है — बंद करने के लिए टैप करें",
       torchSubUnavailable: "इस डिवाइस पर फ्लैशलाइट उपलब्ध नहीं है",
       torchOn: "चालू",
       torchOff: "बंद",
       torchNa: "उपलब्ध नहीं",
-      samplesLbl: "त्वरित परीक्षण नमूने",
-      aiTitle: "जेमिनी AI विज़न जांच",
+      samplesLbl: "उदाहरण फोटो से आज़माएं",
+      aiTitle: "AI सेटअप (सिर्फ एक बार)",
       aiEnable:
-        "केवल गूगल जेमिनी विज़न AI द्वारा संचालित। पत्तियों, रोगों और कीटों की पहचान के लिए नीचे अपनी API कुंजी जोड़ें।",
-      aiSummary: "API कुंजी और मॉडल चयन",
-      aiKeyLbl: "आपकी जेमिनी API कुंजी (केवल इसी डिवाइस पर सुरक्षित)",
+        "यह ऐप पत्ती जांचने के लिए गूगल जेमिनी AI का उपयोग करता है। अपनी मुफ्त AI कुंजी एक बार डालें — यह सिर्फ इसी फोन में रहती है।",
+      aiSummary: "AI कुंजी डालें या बदलें",
+      aiKeyLbl: "आपकी जेमिनी AI कुंजी (सिर्फ इस फोन में सुरक्षित)",
       aiRemember: "इस डिवाइस पर कुंजी याद रखें",
-      aiVerifyBtn: "कुंजी जांचें व लाइव मॉडल लोड करें",
+      aiVerifyBtn: "कुंजी जांचें",
       aiModelsLbl: "1 या अधिक AI मॉडल चुनें (मल्टी-मॉडल सहमति)",
       btnClearKey: "साफ़ करें",
-      aiGetKey: "API कुंजी पाएं ↗",
+      aiGetKey: "मुफ्त कुंजी पाएं ↗",
       btnAddModel: "+ जोड़ें",
       customModelPlaceholder: "कस्टम मॉडल ID (जैसे gemini-4-carbon)",
-      keyNeededTitle: "जेमिनी API कुंजी आवश्यक है",
+      keyNeededTitle: "एक बार सेटअप ज़रूरी है",
       keyNeededDesc:
-        "इस पत्ती की फोटो की जेमिनी AI विज़न से पहचान करने के लिए ऊपर अपनी जेमिनी API कुंजी दर्ज करें।",
-      btnFocusKey: "जेमिनी API कुंजी दर्ज करें",
-      capOrig: "ली गई पत्ती — जेमिनी विज़न इनपुट",
-      aiAgree: "जेमिनी AI सहमति विश्वसनीयता",
-      advisoryTitle: "खेत के लिए बचाव व उपचार सलाह",
-      addSurvey: "सर्वेक्षण में जोड़ें",
-      viewLab: "जेमिनी लैब",
-      recheckAi: "जेमिनी AI से फोटो दोबारा जांचें",
-      surveyTitle: "खेत रोग प्रकोप (%) एवं PDI कैलकुलेटर",
+        "पत्ती जांचने के लिए पहले अपनी मुफ्त जेमिनी AI कुंजी डालें। यह सिर्फ एक बार करना है।",
+      btnFocusKey: "अभी AI कुंजी डालें",
+      capOrig: "आपकी पत्ती की फोटो",
+      aiAgree: "AI कितना पक्का है?",
+      advisoryTitle: "अब क्या करें",
+      addSurvey: "मेरे खेत में सहेजें",
+      viewLab: "AI जानकारी",
+      recheckAi: "यह फोटो फिर से जांचें",
+      surveyTitle: "मेरे खेत की सेहत रिपोर्ट",
       surveyDesc:
-        "अपने खेत में W-आकार में 5–20 पत्तियों की जांच जोड़कर कुल रोग प्रकोप और तीव्रता सूचकांक (PDI) निकालें।",
-      stTotal: "जांची गई पत्तियां",
-      stInc: "रोग प्रकोप (%)",
-      stPdi: "PDI सूचकांक",
-      btnDemo: "8-पत्ती डेमो लोड करें",
-      btnSnapshot: "स्नैपशॉट सहेजें",
+        "खेत की अलग-अलग जगहों से 5–20 पत्तियां जांचें। ऐप बताएगा कि खेत का कितना हिस्सा बीमार है।",
+      stTotal: "जांची पत्तियां",
+      stInc: "बीमार पत्तियां",
+      stPdi: "रोग का स्तर",
+      btnDemo: "उदाहरण देखें",
+      btnSnapshot: "आज का सहेजें",
       btnCsv: "CSV निर्यात",
       btnJson: "JSON निर्यात",
       btnShare: "साझा करें",
@@ -205,40 +231,40 @@
       legPdi: "व्हीलर PDI (%)",
       legInc: "प्रकोप (%)",
       legEtl: "ETL 25%",
-      emptySurveyTitle: "अपना खेत सर्वेक्षण शुरू करें",
+      emptySurveyTitle: "अपने खेत की जांच शुरू करें",
       emptySurveyDesc:
-        'जांच टैब पर पत्तियों को स्कैन करके "सर्वेक्षण में जोड़ें" पर टैप करें, या ऊपर से 8-पत्ती डेमो लोड करें।',
+        "पत्ती जांचें, फिर \"मेरे खेत में सहेजें\" दबाएं। या ऊपर \"उदाहरण देखें\" दबाएं।",
       aiLabTitle: "जेमिनी मल्टी-मॉडल तुलना",
       aiLabSub:
         "वर्तमान पत्ती की फोटो पर आपके द्वारा चुने गए सभी जेमिनी मॉडल के लाइव परिणाम, गति व तर्क।",
-      labEmptyTitle: "अभी कोई जेमिनी विश्लेषण नहीं",
+      labEmptyTitle: "अभी कोई AI जांच नहीं",
       labEmptyDesc:
-        "लाइव जेमिनी मॉडल तुलना देखने के लिए जांच टैब पर पत्ती की फोटो लें या नमूना चुनें।",
+        "AI जानकारी देखने के लिए जांच टैब पर पत्ती की फोटो लें।",
       btnLabScan: "पत्ती जांचें",
       labActiveModels: "चुने गए जेमिनी मॉडल",
       labActiveSub:
         "हर फोटो पर समानांतर मल्टी-मॉडल सहमति जांच के लिए जांच टैब पर एक से अधिक जेमिनी मॉडल चुनें।",
       btnLabConfig: "API कुंजी व मॉडल सेटिंग्स",
-      historyTitle: "जांच इतिहास",
+      historyTitle: "मेरी पुरानी जांचें",
       historyDesc:
-        "आपकी पिछली 10 जेमिनी AI जांचें स्थानीय IndexedDB में सहेजी जाती हैं। बिना दोबारा स्कैन किए पूरी रिपोर्ट देखने के लिए किसी भी रिकॉर्ड पर टैप करें।",
+        "आपकी पिछली 10 पत्ती जांचें इसी फोन में सहेजी हैं। दोबारा देखने के लिए किसी पर भी दबाएं।",
       btnClearHistory: "इतिहास साफ़ करें",
-      historyEmptyTitle: "अभी कोई सहेजी गई जांच नहीं",
+      historyEmptyTitle: "अभी कोई जांच सहेजी नहीं",
       historyEmptyDesc:
-        "हर पूरी हुई जेमिनी AI पत्ती जांच स्वतः यहाँ सहेजी जाती है (पिछली 10 तक), जिन्हें आप कभी भी देख सकते हैं।",
+        "आप जो भी पत्ती जांचेंगे, वह यहाँ अपने-आप सहेजी जाएगी — बिना इंटरनेट के भी देख सकेंगे।",
       btnHistoryScan: "पत्ती जांचें",
-      guideHot: "भारत के प्रमुख रबी रोग प्रकोप क्षेत्र",
+      guideHot: "भारत में फसल रोग गाइड",
       thGuideState: "राज्य",
       thGuideDisease: "फसल व रोग",
       thGuidePeak: "चरम माह",
       thGuideWeather: "मौसम",
       thGuideInc: "प्रकोप",
       thGuidePdi: "PDI",
-      nav_scan: "जांच करें",
-      nav_history: "इतिहास",
-      nav_survey: "सर्वेक्षण",
-      nav_lab: "जेमिनी लैब",
-      nav_guide: "रोग गाइड",
+      nav_scan: "जांच",
+      nav_history: "पुरानी जांच",
+      nav_survey: "मेरा खेत",
+      nav_lab: "AI लैब",
+      nav_guide: "गाइड",
       crop_all: "स्वतः पहचान",
       crop_wheat: "गेहूँ",
       crop_mustard: "सरसों",
@@ -558,6 +584,10 @@
     setText("lbl-hero-kicker", t.heroKicker);
     setText("lbl-hero-heading", t.heroHeading);
     setText("lbl-hero-caption", t.heroCaption);
+    setText("lbl-hero-cam", t.heroCam);
+    setText("lbl-ai-advanced", t.aiAdvanced);
+    setText("lbl-btn-listen", t.listen);
+    document.documentElement.lang = currentLang === "hi" ? "hi" : "en";
     setText("lbl-step1", t.step1);
     setText("lbl-step2", t.step2);
     setText("lbl-btn-camera", t.btnCam);
@@ -776,6 +806,84 @@
       `<div style="margin-top:3px;">${escapeHtml(currentLang === "hi" ? helpline.note_hi : helpline.note_en)}</div>`;
   }
 
+  let lastSpeakText = "";
+
+  function canSpeak() {
+    return typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
+  }
+
+  function stopSpeaking() {
+    if (canSpeak()) window.speechSynthesis.cancel();
+    const btn = document.getElementById("btn-listen");
+    if (btn) btn.classList.remove("speaking");
+    setText("lbl-btn-listen", UI_TEXT[currentLang].listen);
+  }
+
+  function toggleSpeakAdvice() {
+    if (!canSpeak() || !lastSpeakText) return;
+    const btn = document.getElementById("btn-listen");
+    if (window.speechSynthesis.speaking) {
+      stopSpeaking();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(lastSpeakText);
+    u.lang = currentLang === "hi" ? "hi-IN" : "en-IN";
+    u.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(u.lang.slice(0, 2)));
+    if (match) u.voice = match;
+    u.onend = stopSpeaking;
+    u.onerror = stopSpeaking;
+    if (btn) btn.classList.add("speaking");
+    setText("lbl-btn-listen", UI_TEXT[currentLang].listenStop);
+    window.speechSynthesis.speak(u);
+  }
+
+  // Big, picture-first health verdict for farmers: state = wait | healthy | mild | severe | unknown | hidden
+  function renderHealthVerdict(state, grade, speakParts) {
+    const t = UI_TEXT[currentLang];
+    const box = document.getElementById("health-verdict");
+    const listenBtn = document.getElementById("btn-listen");
+    if (!box) return;
+    stopSpeaking();
+    if (state === "hidden") {
+      box.classList.add("hidden");
+      if (listenBtn) listenBtn.classList.add("hidden");
+      lastSpeakText = "";
+      return;
+    }
+    const map = {
+      wait: { emoji: "🔍", title: t.verdictWait },
+      healthy: { emoji: "✅", title: t.verdictHealthy },
+      mild: { emoji: "⚠️", title: t.verdictMild },
+      severe: { emoji: "🚨", title: t.verdictSevere },
+      unknown: { emoji: "📷", title: t.verdictUnknown },
+    };
+    const v = map[state] || map.unknown;
+    box.className = "health-verdict verdict-" + state;
+    // restart pop animation
+    void box.offsetWidth;
+    box.classList.add("verdict-pop");
+    setText("verdict-emoji", v.emoji);
+    setText("verdict-title", v.title);
+    const level = state === "healthy" ? 0 : Math.max(0, Math.min(5, Math.round(Number(grade) || 0)));
+    const meter = document.getElementById("verdict-meter");
+    if (meter) {
+      meter.classList.toggle("hidden", state === "wait" || state === "unknown");
+      meter.setAttribute("aria-label", `${t.verdictLevel}: ${level} / 5`);
+      Array.from(meter.children).forEach((dot, i) => {
+        dot.classList.toggle("on", i < level);
+        dot.style.setProperty("--i", String(i));
+      });
+    }
+    setText(
+      "verdict-sub",
+      state === "wait" || state === "unknown" ? "" : `${t.verdictLevel}: ${level} / 5`
+    );
+    lastSpeakText = [v.title].concat(speakParts || []).filter(Boolean).join(". ");
+    if (listenBtn) listenBtn.classList.toggle("hidden", !canSpeak() || state === "wait" || !lastSpeakText);
+  }
+
   function renderScanResult(scan) {
     const t = UI_TEXT[currentLang];
     const previewImg = document.getElementById("img-input-preview");
@@ -856,6 +964,7 @@
           : "Please wait a moment while Gemini Vision evaluates leaf symptoms, severity, and IPM care."
       );
       updateConfidenceRing(0, "ring-watch");
+      renderHealthVerdict("wait", 0);
       if (reasoningEl) reasoningEl.classList.add("hidden");
       if (errorEl) errorEl.classList.add("hidden");
       if (meterBox) meterBox.classList.add("hidden");
@@ -960,6 +1069,11 @@
       setText("badge-grade", (currentLang === "hi" ? "ग्रेड: " : "Scale: ") + `${grade} / 5`);
       setText("diag-symptoms", symptomsText);
 
+      let verdictState = "healthy";
+      if (!aiConsensus.isPlantLeaf) verdictState = "unknown";
+      else if (!isHealthy) verdictState = grade >= 2 ? "severe" : "mild";
+      renderHealthVerdict(verdictState, grade, [titleText, symptomsText, t.advisoryTitle].concat(actions || []));
+
       setText("lbl-model-agree", t.aiAgree);
       setText("lbl-conf-pct", `${confPct}%`);
       const fill = document.getElementById("bar-conf-fill");
@@ -986,6 +1100,7 @@
     }
 
     // State 3: Gemini error or awaiting API key
+    renderHealthVerdict("hidden", 0);
     if (meterBox) meterBox.classList.add("hidden");
     if (advisoryBox) advisoryBox.classList.add("hidden");
     if (weatherBox) weatherBox.classList.add("hidden");
@@ -2545,6 +2660,19 @@
     updateAiStatusUI();
   }
 
+  function setupFarmerControls() {
+    const heroCam = document.getElementById("btn-hero-camera");
+    if (heroCam) {
+      heroCam.addEventListener("click", () => {
+        hapticTap();
+        const cam = document.getElementById("btn-camera");
+        if (cam) cam.click();
+      });
+    }
+    const listenBtn = document.getElementById("btn-listen");
+    if (listenBtn) listenBtn.addEventListener("click", toggleSpeakAdvice);
+  }
+
   function init() {
     loadSurveyFromStorage();
     loadSnapshotsFromStorage();
@@ -2553,6 +2681,7 @@
       localWeather = window.RabiWeatherRisk.loadCachedWeather();
     }
     setupAiSettingsControls();
+    setupFarmerControls();
 
     // Tactile Ripple Waves across interactive controls
     document.addEventListener("pointerdown", spawnRipple, { passive: true });
