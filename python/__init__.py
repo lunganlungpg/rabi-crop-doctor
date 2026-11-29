@@ -27,7 +27,7 @@ from .disease_incidence import (
 )
 from .predict_image import get_crop_advisory, load_knowledge_base, predict_leaf_image
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 __all__ = [
     "__version__",
