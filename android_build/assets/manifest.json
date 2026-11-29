@@ -1,7 +1,7 @@
 {
   "name": "Rabi Crop Doctor (फसल मित्र)",
   "short_name": "Rabi Doctor",
-  "description": "Free offline ML & ANN crop disease classifier and field incidence tool for Indian Rabi farmers.",
+  "description": "Gemini AI crop disease diagnosis and field incidence tool for Indian Rabi farmers.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f3f7f2",
