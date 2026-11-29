@@ -46,6 +46,7 @@ def main():
         "assets/manifest.json",
         "assets/sw.js",
         "assets/styles/app.css",
+        "assets/styles/farmer.css",
         "assets/img/hero_rabi_banner.jpg",
         "assets/img/survey_empty_art.jpg",
         "assets/js/rabi_data.js",
