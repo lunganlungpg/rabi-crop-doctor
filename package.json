@@ -1,6 +1,6 @@
 {
   "name": "@lunganlungpg/rabi-crop-doctor",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Gemini Vision multi-model plant pathology analyzer, fungal weather-risk engine, and bilingual ICAR/KVK Rabi crop disease surveillance toolkit for Indian farmers.",
   "main": "index.js",
   "files": [
