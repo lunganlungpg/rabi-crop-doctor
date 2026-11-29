@@ -3,12 +3,13 @@ Briefly describe what this PR adds or improves (no rush — short & clear is gre
 
 ## Area
 - [ ] Agronomy / Pathology Content (`data/`)
-- [ ] Language / Farmer UX (`web/`)
-- [ ] ML / ANN Models & Features (`python/`)
+- [ ] Language / Farmer UX / Weather & Charts (`web/`)
+- [ ] Gemini AI Vision & Epidemiology Tools (`python/`, `web/js/ai_vision.js`)
 - [ ] Android APK Native Wrapper (`android_build/`)
 - [ ] Documentation / Roadmap (`README.md`, `ROADMAP.md`)
 
 ## Verification Checklist
-- [ ] Ran `python tests/test_parity_and_pipeline.py` (Python ↔ JS parity passes)
-- [ ] Ran `python python/build_web_bundle.py` (if model weights, knowledge JSON, or sample leaves changed)
+- [ ] Ran `npm run check && npm test`
+- [ ] Ran `python tests/test_parity_and_pipeline.py && python tests/test_ai_vision.py`
+- [ ] Synced `web/` -> `android_build/assets/` (`python python/build_web_bundle.py` / `python build_apk.py`)
 - [ ] Added `Co-authored-by:` footer if multiple contributors worked together

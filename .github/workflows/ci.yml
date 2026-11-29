@@ -30,20 +30,18 @@ jobs:
           pip install -r requirements.txt
           pip install --no-deps .
 
-      - name: Validate agronomic JSON, incidence script & package CLI fallback
+      - name: Validate agronomic JSON, incidence script & package CLI advisory
         run: |
           python -c "import json; json.load(open('data/rabi_crops_knowledge.json', encoding='utf-8'))"
           python python/disease_incidence.py
-          rabi-doctor dataset_samples/wheat_yellow_rust_sample_1.png --crop wheat
+          rabi-doctor --advisory wheat_yellow_rust
 
       - name: Verify JavaScript & npm package exports
         run: npm run check && npm test
 
-      - name: Reproduce ML/ANN training & run Python <-> JS parity suite
+      - name: Run Gemini AI Vision, epidemiology & Web/Android asset parity checks
         run: |
-          python python/train_and_evaluate.py
           python tests/test_parity_and_pipeline.py
-          python tests/test_rabi_timeline_and_kaggle.py
           python tests/test_ai_vision.py
 
   verify-r-package:

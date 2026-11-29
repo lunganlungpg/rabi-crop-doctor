@@ -2,8 +2,8 @@
 build_web_bundle.py
 -------------------
 Packages bilingual ICAR/KVK crop knowledge base, India Rabi regional incidence
-surveillance data, and 12 bundled sample leaf data-URLs into a WebView-safe
-JS bundle (`web/js/rabi_data.js`), and synchronizes R package CSV assets.
+surveillance data, and sample leaf references into a WebView-safe JS bundle
+(`web/js/rabi_data.js`), and synchronizes R package CSV assets.
 """
 
 from __future__ import annotations
@@ -13,10 +13,21 @@ import json
 import os
 import pandas as pd
 
-try:
-    from .generate_rabi_dataset import CLASSES
-except ImportError:
-    from generate_rabi_dataset import CLASSES
+
+def _load_existing_samples(js_out: str) -> list[dict]:
+    """Preserve existing embedded demo samples from rabi_data.js if present."""
+    if not os.path.exists(js_out):
+        return []
+    raw = open(js_out, "r", encoding="utf-8").read().strip()
+    prefix = "window.RABI_BUNDLE = "
+    if not raw.startswith(prefix):
+        return []
+    body = raw[len(prefix) :].rstrip(";")
+    try:
+        parsed = json.loads(body)
+        return parsed.get("samples", []) if isinstance(parsed, dict) else []
+    except Exception:
+        return []
 
 
 def build_bundle() -> None:
@@ -29,19 +40,21 @@ def build_bundle() -> None:
     inc_df = pd.read_csv(os.path.join(root_dir, "data", "rabi_field_incidence_india.csv"))
     incidence_records = inc_df.to_dict(orient="records")
 
-    # Encode 1 representative 128x128 PNG per class so farmers can demo cleanly
-    samples = []
-    sample_dir = os.path.join(root_dir, "dataset_samples")
-    for cls_name in CLASSES:
-        fpath = os.path.join(sample_dir, f"{cls_name}_sample_1.png")
-        if os.path.exists(fpath):
-            with open(fpath, "rb") as img_f:
-                b64 = base64.b64encode(img_f.read()).decode("ascii")
-            samples.append({
-                "id": cls_name,
-                "crop": cls_name.split("_")[0],
-                "data_url": f"data:image/png;base64,{b64}",
-            })
+    js_out = os.path.join(root_dir, "web", "js", "rabi_data.js")
+    samples = _load_existing_samples(js_out)
+    if not samples:
+        kaggle_dir = os.path.join(root_dir, "kaggle_samples")
+        if os.path.isdir(kaggle_dir):
+            for fname in sorted(os.listdir(kaggle_dir)):
+                if fname.lower().endswith((".jpg", ".jpeg", ".png")):
+                    with open(os.path.join(kaggle_dir, fname), "rb") as img_f:
+                        b64 = base64.b64encode(img_f.read()).decode("ascii")
+                    cid = os.path.splitext(fname)[0]
+                    samples.append({
+                        "id": cid,
+                        "crop": cid.split("_")[0],
+                        "data_url": f"data:image/jpeg;base64,{b64}",
+                    })
 
     payload = {
         "knowledge": knowledge_json,
@@ -49,7 +62,6 @@ def build_bundle() -> None:
         "samples": samples,
     }
 
-    js_out = os.path.join(root_dir, "web", "js", "rabi_data.js")
     os.makedirs(os.path.dirname(js_out), exist_ok=True)
     with open(js_out, "w", encoding="utf-8") as f:
         f.write("window.RABI_BUNDLE = ")

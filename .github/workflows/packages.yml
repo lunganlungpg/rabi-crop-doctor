@@ -13,7 +13,6 @@ on:
       - "Dockerfile"
       - "python/**"
       - "web/js/**"
-      - "models/android_models.json"
       - ".github/workflows/packages.yml"
   workflow_dispatch:
 

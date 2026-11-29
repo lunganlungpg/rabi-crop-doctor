@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rabi-crop-doctor"
 version = "1.0.2"
-description = "Offline ML & ANN crop disease classifier and field incidence tool (Wheat, Mustard, Chickpea, Potato) for Indian Rabi farmers."
+description = "Google Gemini Vision AI crop disease diagnosis, weather-risk engine, and field incidence toolkit (Wheat, Mustard, Chickpea, Potato) for Indian Rabi farmers."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -20,8 +20,8 @@ keywords = [
   "rabi-crops",
   "plant-pathology",
   "disease-incidence",
-  "machine-learning",
-  "artificial-neural-network",
+  "wheeler-pdi",
+  "gemini-vision",
   "india",
   "android-apk"
 ]
@@ -41,8 +41,6 @@ classifiers = [
 dependencies = [
   "numpy>=1.26.0",
   "pandas>=2.1.0",
-  "scipy>=1.11.0",
-  "scikit-learn>=1.4.0",
   "pillow>=10.0.0"
 ]
 
@@ -67,10 +65,5 @@ packages = ["rabi_crop_doctor"]
 [tool.setuptools.data-files]
 "share/rabi_crop_doctor/data" = [
   "data/rabi_crops_knowledge.json",
-  "data/rabi_field_incidence_india.csv",
-  "data/dataset_summary.json"
-]
-"share/rabi_crop_doctor/models" = [
-  "models/android_models.json",
-  "models/evaluation_metrics.json"
+  "data/rabi_field_incidence_india.csv"
 ]

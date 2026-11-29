@@ -12,9 +12,13 @@ const path = require("path");
 
 const aiVision = require("./web/js/ai_vision.js");
 
-let cachedModels = null;
 let cachedKnowledge = null;
 let cachedIncidence = null;
+
+const DEFAULT_MODEL_ID =
+  Array.isArray(aiVision.DEFAULT_MODELS) && aiVision.DEFAULT_MODELS.length > 0
+    ? aiVision.DEFAULT_MODELS[0].id
+    : "gemini-3.8-flash";
 
 /**
  * Lazy-load bilingual (EN/HI) ICAR/KVK Rabi crop disease knowledge base.
@@ -53,23 +57,6 @@ function loadIncidenceData() {
   return cachedIncidence;
 }
 
-/**
- * Lazy-load optional Python-exported model metadata bundle if present.
- * @returns {object} Serialized model bundle
- */
-function loadModelBundle() {
-  if (!cachedModels) {
-    const p = path.join(__dirname, "models", "android_models.json");
-    cachedModels = JSON.parse(fs.readFileSync(p, "utf8"));
-  }
-  return cachedModels;
-}
-
-const DEFAULT_MODEL_ID =
-  Array.isArray(aiVision.DEFAULT_MODELS) && aiVision.DEFAULT_MODELS.length > 0
-    ? aiVision.DEFAULT_MODELS[0].id
-    : "gemini-3.8-flash";
-
 module.exports = {
   aiVision,
   DEFAULT_MODEL_ID,
@@ -81,6 +68,5 @@ module.exports = {
   buildConsensus: aiVision.buildConsensus,
   loadKnowledgeBase,
   loadIncidenceData,
-  loadModelBundle,
   getClasses: () => loadKnowledgeBase().classes.map((c) => c.id),
 };
