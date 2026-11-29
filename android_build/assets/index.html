@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#072718" />
+  <meta name="theme-color" content="#1f6b34" />
   <title>Rabi Crop Doctor — फसल मित्र</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/farmer.css" />
 </head>
 <body>
   <!-- Smooth Boot Splash Veil -->
   <div id="app-splash" class="app-splash" aria-hidden="true">
-    <div class="splash-emblem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-      </svg>
-    </div>
-    <div class="splash-title">Rabi Crop Doctor</div>
+    <div class="splash-sun"></div>
+    <svg class="splash-sprout" viewBox="0 0 120 120" fill="none">
+      <path class="sprout-stem" d="M60 108 C60 88 60 72 60 52" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+      <path class="sprout-leaf sprout-leaf-l" d="M60 74 C44 74 30 64 28 46 C46 46 58 56 60 74 Z" fill="#86efac"/>
+      <path class="sprout-leaf sprout-leaf-r" d="M60 60 C62 40 76 28 96 28 C94 48 80 60 60 60 Z" fill="#4ade80"/>
+      <path class="sprout-soil" d="M22 108 Q60 96 98 108" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="splash-title">फसल मित्र</div>
+    <div class="splash-sub">Rabi Crop Doctor</div>
     <div class="splash-bar"><span class="splash-bar-fill"></span></div>
   </div>
 
   <header class="topbar">
     <div class="topbar-glow" aria-hidden="true"></div>
+    <div class="topbar-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="topbar-row">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
@@ -47,26 +51,44 @@
         </button>
       </div>
     </div>
+    <svg class="topbar-wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H400 V8 C330 26 260 26 200 14 C140 2 70 2 0 18 Z"/></svg>
   </header>
 
   <main class="container">
     <!-- TAB 1: SCAN LEAF -->
     <section id="tab-scan" class="tab-panel active">
-      <!-- Illustrated Botanical Hero Art Banner -->
-      <div class="hero-art-card stagger-item" style="--stagger: 0;">
-        <img src="img/hero_rabi_banner.jpg" alt="Golden Indian Rabi winter crop fields at sunrise" class="hero-art-img" />
+      <!-- Friendly farmer hero -->
+      <div class="hero-art-card farmer-hero stagger-item" style="--stagger: 0;">
+        <img src="img/hero_rabi_banner.jpg" alt="Indian Rabi crop fields at sunrise" class="hero-art-img" />
         <div class="hero-art-scrim" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-a" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-b" aria-hidden="true"></div>
         <div class="hero-art-content">
           <div class="hero-kicker">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span id="lbl-hero-kicker">Gemini AI Vision Lab</span>
+            <span class="wave-hand" aria-hidden="true">🙏</span>
+            <span id="lbl-hero-kicker">Namaste, Farmer!</span>
           </div>
-          <h1 class="hero-heading" id="lbl-hero-heading">Instant Leaf Pathology &amp; IPM Care</h1>
-          <p class="hero-caption" id="lbl-hero-caption">Snap any wheat, mustard, chickpea, or potato leaf for Gemini AI diagnosis &amp; IPM care in seconds.</p>
+          <h1 class="hero-heading" id="lbl-hero-heading">Is your crop sick?</h1>
+          <p class="hero-caption" id="lbl-hero-caption">Take a photo of one leaf. Get the medicine advice in seconds.</p>
+          <button type="button" class="hero-cam-btn" id="btn-hero-camera">
+            <span class="hero-cam-ring" aria-hidden="true"></span>
+            <span class="hero-cam-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </span>
+            <span id="lbl-hero-cam">Check My Crop</span>
+          </button>
         </div>
       </div>
 
-      <div class="card card-hero stagger-item" style="--stagger: 1;">
+      <div class="how-steps stagger-item" style="--stagger: 1;" aria-label="How it works">
+        <div class="how-step"><span class="how-ico">📷</span><span class="how-lbl" data-i18n="how1">Take photo</span></div>
+        <span class="how-arrow" aria-hidden="true">›</span>
+        <div class="how-step"><span class="how-ico">🔍</span><span class="how-lbl" data-i18n="how2">AI checks</span></div>
+        <span class="how-arrow" aria-hidden="true">›</span>
+        <div class="how-step"><span class="how-ico">💊</span><span class="how-lbl" data-i18n="how3">Get cure</span></div>
+      </div>
+
+      <div class="card card-hero stagger-item" style="--stagger: 2;" id="card-capture">
         <div class="step-header">
           <span class="step-badge">1</span>
           <h2 class="section-title" id="lbl-step1">Select Your Rabi Crop</h2>
@@ -74,33 +96,23 @@
 
         <div class="crop-grid" id="crop-selector" role="radiogroup" aria-label="Select crop">
           <button class="crop-chip active" data-crop="all" type="button">
-            <span class="crop-emblem emblem-auto" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
-            </span>
+            <span class="crop-emblem emblem-auto" aria-hidden="true"><span class="crop-emoji">🔍</span></span>
             <span class="crop-lbl" data-i18n="crop_all">Auto Detect</span>
           </button>
           <button class="crop-chip" data-crop="wheat" type="button">
-            <span class="crop-emblem emblem-wheat" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/></svg>
-            </span>
+            <span class="crop-emblem emblem-wheat" aria-hidden="true"><span class="crop-emoji">🌾</span></span>
             <span class="crop-lbl" data-i18n="crop_wheat">Wheat</span>
           </button>
           <button class="crop-chip" data-crop="mustard" type="button">
-            <span class="crop-emblem emblem-mustard" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a3 3 0 0 0 0 6 3 3 0 0 0 0-6Z"/><path d="M12 16a3 3 0 0 0 0 6 3 3 0 0 0 0-6Z"/><path d="M2 12a3 3 0 0 0 6 0 3 3 0 0 0-6 0Z"/><path d="M16 12a3 3 0 0 0 6 0 3 3 0 0 0-6 0Z"/></svg>
-            </span>
+            <span class="crop-emblem emblem-mustard" aria-hidden="true"><span class="crop-emoji">🌼</span></span>
             <span class="crop-lbl" data-i18n="crop_mustard">Mustard</span>
           </button>
           <button class="crop-chip" data-crop="chickpea" type="button">
-            <span class="crop-emblem emblem-chickpea" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
-            </span>
+            <span class="crop-emblem emblem-chickpea" aria-hidden="true"><span class="crop-emoji">🌱</span></span>
             <span class="crop-lbl" data-i18n="crop_chickpea">Chickpea</span>
           </button>
           <button class="crop-chip" data-crop="potato" type="button">
-            <span class="crop-emblem emblem-potato" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.5 0 8 3 8 8s-3.5 8-8 8-8-3-8-8 3.5-8 8-8Z"/><circle cx="9.5" cy="10" r="0.8" fill="currentColor"/><circle cx="14.5" cy="13.5" r="0.8" fill="currentColor"/><circle cx="11.5" cy="15" r="0.8" fill="currentColor"/></svg>
-            </span>
+            <span class="crop-emblem emblem-potato" aria-hidden="true"><span class="crop-emoji">🥔</span></span>
             <span class="crop-lbl" data-i18n="crop_potato">Potato</span>
           </button>
         </div>
@@ -151,8 +163,150 @@
         </div>
       </div>
 
+      <!-- API Key Required Callout -->
+      <div class="card card-warning hidden" id="card-key-needed">
+        <div class="warning-row">
+          <div class="warning-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          </div>
+          <div style="flex: 1; min-width: 0;">
+            <h3 class="warning-title" id="lbl-keyneeded-title">Gemini API Key Required</h3>
+            <p class="warning-desc" id="lbl-keyneeded-desc">
+              Enter your Gemini API key above to identify this leaf photo using Gemini AI Vision.
+            </p>
+            <button type="button" class="btn btn-primary btn-compact" id="btn-focus-ai-key" style="margin-top: 10px;">
+              <span id="lbl-btn-focus-key">Enter Gemini API Key</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="card card-result hidden" id="card-result">
+        <div class="ai-loading hidden" id="ai-loading-bar">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="lbl-ai-loading-text">Analyzing leaf with selected Gemini AI models...</span>
+        </div>
+
+        <div class="preview-split preview-single" id="preview-split">
+          <div class="img-box">
+            <div class="img-frame scan-stage">
+              <img id="img-input-preview" alt="Captured leaf" />
+              <div class="scan-reticle" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="scan-laser" aria-hidden="true"></div>
+            </div>
+            <div class="img-caption" id="cap-orig">Captured Leaf — Gemini Vision Input</div>
+          </div>
+        </div>
+
+        <div id="diag-banner" class="diag-banner">
+          <div class="health-verdict hidden" id="health-verdict">
+            <div class="verdict-emoji" id="verdict-emoji" aria-hidden="true">✅</div>
+            <div class="verdict-copy">
+              <div class="verdict-title" id="verdict-title">Crop looks healthy</div>
+              <div class="verdict-meter" id="verdict-meter" aria-label="Disease level">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="verdict-sub" id="verdict-sub"></div>
+            </div>
+          </div>
+          <div class="diag-header-flex">
+            <div class="diag-header-copy">
+              <div class="diag-meta-top">
+                <span class="pill-tag pill-safe" id="badge-diag-source">Gemini AI Vision</span>
+                <span class="history-time-pill hidden" id="badge-diag-history-time"></span>
+              </div>
+              <div class="diag-title" id="diag-name">—</div>
+              <div class="diag-pathogen" id="diag-pathogen">—</div>
+            </div>
+            <div class="confidence-ring" aria-label="Diagnosis confidence gauge">
+              <svg class="ring-svg" viewBox="0 0 64 64">
+                <circle class="ring-track" cx="32" cy="32" r="26" />
+                <circle class="ring-progress" id="conf-ring-progress" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
+              </svg>
+              <div class="ring-value" id="conf-ring-value">0%</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge" id="badge-conf">Confidence: —</span>
+            <span class="badge" id="badge-sev">Lesion Area: —</span>
+            <span class="badge" id="badge-grade">Scale: —</span>
+          </div>
+          <div class="diag-symptoms" id="diag-symptoms">—</div>
+          <button type="button" class="btn-listen hidden" id="btn-listen">
+            <span class="listen-ico" aria-hidden="true">🔊</span>
+            <span id="lbl-btn-listen">Listen to advice</span>
+          </button>
+          <div class="ai-reasoning hidden" id="diag-ai-reasoning"></div>
+          <div class="ai-error-box hidden" id="ai-error-box"></div>
+        </div>
+
+        <!-- Local Weather & Fungal Spread Risk Alert -->
+        <div class="weather-risk-box hidden" id="weather-risk-box" role="region" aria-live="polite">
+          <div class="weather-risk-head">
+            <div class="weather-risk-title-row">
+              <span class="weather-risk-ico" id="weather-risk-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <div class="weather-risk-headings">
+                <div class="weather-risk-title" id="weather-risk-title">Fungal Spread Risk Alert</div>
+                <div class="weather-risk-sub" id="weather-risk-sub">Live local microclimate check</div>
+              </div>
+            </div>
+            <div class="weather-risk-head-right">
+              <span class="pill-tag pill-safe" id="weather-risk-badge">LOW RISK</span>
+              <button type="button" class="btn-wx-refresh" id="btn-refresh-weather" aria-label="Refresh local weather">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="weather-risk-metrics hidden" id="weather-risk-metrics"></div>
+          <div class="weather-risk-reasons hidden" id="weather-risk-reasons"></div>
+          <div class="weather-risk-advice" id="weather-risk-advice"></div>
+          <div class="weather-risk-actions hidden" id="weather-risk-actions">
+            <button type="button" class="btn btn-outline btn-compact" id="btn-check-weather">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="lbl-btn-check-weather">Check Local Weather Risk</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="confidence-meter" id="confidence-meter-box">
+          <div class="bar-label">
+            <span id="lbl-model-agree">Gemini AI Consensus Confidence</span>
+            <strong id="lbl-conf-pct">0%</strong>
+          </div>
+          <div class="bar-track"><div id="bar-conf-fill" class="bar-fill" style="width: 0%;"></div></div>
+        </div>
+
+        <div class="advisory-section" id="advisory-section-box">
+          <h3 class="section-title advisory-head"><span class="advisory-head-ico" aria-hidden="true">💊</span><span id="lbl-advisory">What to do now</span></h3>
+          <ul class="advisory-list" id="advisory-list"></ul>
+        </div>
+
+        <div class="action-row" style="margin-top: 16px;">
+          <button class="btn btn-primary" id="btn-add-survey" type="button">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span id="lbl-btn-add-survey">Add to Survey</span>
+          </button>
+          <button class="btn btn-outline" id="btn-goto-lab" type="button">
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span id="lbl-btn-goto-lab">Gemini Lab</span>
+          </button>
+        </div>
+
+        <button class="btn btn-soft-ai hidden" id="btn-recheck-ai" type="button">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span id="lbl-btn-recheck-ai">Re-analyze Photo with Gemini AI</span>
+        </button>
+
+        <div class="helpline-box" id="box-helpline"></div>
+      </div>
+
       <!-- Gemini AI Engine & API Key Card -->
-      <div class="card ai-card stagger-item" style="--stagger: 2;" id="ai-settings-card">
+      <div class="card ai-card stagger-item" style="--stagger: 3;" id="ai-settings-card">
         <div class="ai-header-row">
           <div class="ai-title-wrap">
             <span class="ai-spark-badge" aria-hidden="true">
@@ -203,6 +357,8 @@
               <span class="muted verify-status-text" id="ai-verify-status"></span>
             </div>
 
+            <details class="ai-advanced">
+            <summary class="ai-advanced-sum"><span id="lbl-ai-advanced">Advanced: choose AI models</span><svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="ai-field-label" style="margin-top: 14px;" id="lbl-ai-models">
               Select 1 or more AI models (multi-model consensus)
             </div>
@@ -212,137 +368,11 @@
               <input type="text" id="input-custom-model" class="ai-input" placeholder="Custom model ID (e.g. gemini-4-carbon)" />
               <button type="button" class="btn-mini" id="btn-add-custom-model"><span id="lbl-btn-add-model">+ Add</span></button>
             </div>
+            </details>
           </div>
         </details>
       </div>
 
-      <!-- API Key Required Callout -->
-      <div class="card card-warning hidden" id="card-key-needed">
-        <div class="warning-row">
-          <div class="warning-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
-          </div>
-          <div style="flex: 1; min-width: 0;">
-            <h3 class="warning-title" id="lbl-keyneeded-title">Gemini API Key Required</h3>
-            <p class="warning-desc" id="lbl-keyneeded-desc">
-              Enter your Gemini API key above to identify this leaf photo using Gemini AI Vision.
-            </p>
-            <button type="button" class="btn btn-primary btn-compact" id="btn-focus-ai-key" style="margin-top: 10px;">
-              <span id="lbl-btn-focus-key">Enter Gemini API Key</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Result Card -->
-      <div class="card card-result hidden" id="card-result">
-        <div class="ai-loading hidden" id="ai-loading-bar">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="lbl-ai-loading-text">Analyzing leaf with selected Gemini AI models...</span>
-        </div>
-
-        <div class="preview-split preview-single" id="preview-split">
-          <div class="img-box">
-            <div class="img-frame scan-stage">
-              <img id="img-input-preview" alt="Captured leaf" />
-              <div class="scan-reticle" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <div class="scan-laser" aria-hidden="true"></div>
-            </div>
-            <div class="img-caption" id="cap-orig">Captured Leaf — Gemini Vision Input</div>
-          </div>
-        </div>
-
-        <div id="diag-banner" class="diag-banner">
-          <div class="diag-header-flex">
-            <div class="diag-header-copy">
-              <div class="diag-meta-top">
-                <span class="pill-tag pill-safe" id="badge-diag-source">Gemini AI Vision</span>
-                <span class="history-time-pill hidden" id="badge-diag-history-time"></span>
-              </div>
-              <div class="diag-title" id="diag-name">—</div>
-              <div class="diag-pathogen" id="diag-pathogen">—</div>
-            </div>
-            <div class="confidence-ring" aria-label="Diagnosis confidence gauge">
-              <svg class="ring-svg" viewBox="0 0 64 64">
-                <circle class="ring-track" cx="32" cy="32" r="26" />
-                <circle class="ring-progress" id="conf-ring-progress" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" />
-              </svg>
-              <div class="ring-value" id="conf-ring-value">0%</div>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="badge" id="badge-conf">Confidence: —</span>
-            <span class="badge" id="badge-sev">Lesion Area: —</span>
-            <span class="badge" id="badge-grade">Scale: —</span>
-          </div>
-          <div class="diag-symptoms" id="diag-symptoms">—</div>
-          <div class="ai-reasoning hidden" id="diag-ai-reasoning"></div>
-          <div class="ai-error-box hidden" id="ai-error-box"></div>
-        </div>
-
-        <!-- Local Weather & Fungal Spread Risk Alert -->
-        <div class="weather-risk-box hidden" id="weather-risk-box" role="region" aria-live="polite">
-          <div class="weather-risk-head">
-            <div class="weather-risk-title-row">
-              <span class="weather-risk-ico" id="weather-risk-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              </span>
-              <div class="weather-risk-headings">
-                <div class="weather-risk-title" id="weather-risk-title">Fungal Spread Risk Alert</div>
-                <div class="weather-risk-sub" id="weather-risk-sub">Live local microclimate check</div>
-              </div>
-            </div>
-            <div class="weather-risk-head-right">
-              <span class="pill-tag pill-safe" id="weather-risk-badge">LOW RISK</span>
-              <button type="button" class="btn-wx-refresh" id="btn-refresh-weather" aria-label="Refresh local weather">
-                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="weather-risk-metrics hidden" id="weather-risk-metrics"></div>
-          <div class="weather-risk-reasons hidden" id="weather-risk-reasons"></div>
-          <div class="weather-risk-advice" id="weather-risk-advice"></div>
-          <div class="weather-risk-actions hidden" id="weather-risk-actions">
-            <button type="button" class="btn btn-outline btn-compact" id="btn-check-weather">
-              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span id="lbl-btn-check-weather">Check Local Weather Risk</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="confidence-meter" id="confidence-meter-box">
-          <div class="bar-label">
-            <span id="lbl-model-agree">Gemini AI Consensus Confidence</span>
-            <strong id="lbl-conf-pct">0%</strong>
-          </div>
-          <div class="bar-track"><div id="bar-conf-fill" class="bar-fill" style="width: 0%;"></div></div>
-        </div>
-
-        <div class="advisory-section" id="advisory-section-box">
-          <h3 class="section-title" id="lbl-advisory">Field Action &amp; IPM Advisory</h3>
-          <ul class="advisory-list" id="advisory-list"></ul>
-        </div>
-
-        <div class="action-row" style="margin-top: 16px;">
-          <button class="btn btn-primary" id="btn-add-survey" type="button">
-            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-            <span id="lbl-btn-add-survey">Add to Survey</span>
-          </button>
-          <button class="btn btn-outline" id="btn-goto-lab" type="button">
-            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-            <span id="lbl-btn-goto-lab">Gemini Lab</span>
-          </button>
-        </div>
-
-        <button class="btn btn-soft-ai hidden" id="btn-recheck-ai" type="button">
-          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-          <span id="lbl-btn-recheck-ai">Re-analyze Photo with Gemini AI</span>
-        </button>
-
-        <div class="helpline-box" id="box-helpline"></div>
-      </div>
     </section>
 
     <!-- TAB 2: DIAGNOSIS HISTORY (INDEXEDDB) -->

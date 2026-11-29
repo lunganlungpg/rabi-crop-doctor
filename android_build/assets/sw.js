@@ -1,9 +1,10 @@
-const CACHE_NAME = "rabi-crop-doctor-v10";
+const CACHE_NAME = "rabi-crop-doctor-v11";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./styles/app.css",
+  "./styles/farmer.css",
   "./img/hero_rabi_banner.jpg",
   "./img/survey_empty_art.jpg",
   "./js/rabi_data.js",
