@@ -1,12 +1,16 @@
-const CACHE_NAME = "rabi-crop-doctor-v2";
+const CACHE_NAME = "rabi-crop-doctor-v9";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./styles/app.css",
-  "./js/feature_extractor.js",
-  "./js/inference_engine.js",
-  "./js/models_data.js",
+  "./img/hero_rabi_banner.jpg",
+  "./img/survey_empty_art.jpg",
+  "./js/rabi_data.js",
+  "./js/d3.min.js",
+  "./js/pdi_chart.js",
+  "./js/weather_risk.js",
+  "./js/history_store.js",
   "./js/ai_vision.js",
   "./js/app.js"
 ];

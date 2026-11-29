@@ -40,6 +40,10 @@ public class CameraFileProvider extends ContentProvider {
             file.getParentFile().mkdirs();
         }
         int pfdMode = ParcelFileDescriptor.parseMode(mode);
+        if ((pfdMode & ParcelFileDescriptor.MODE_WRITE_ONLY) != 0
+                || (pfdMode & ParcelFileDescriptor.MODE_READ_WRITE) != 0) {
+            pfdMode |= ParcelFileDescriptor.MODE_CREATE;
+        }
         return ParcelFileDescriptor.open(file, pfdMode);
     }
 

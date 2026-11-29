@@ -26,14 +26,16 @@ from typing import Any
 
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
-DEFAULT_AI_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite",)
+DEFAULT_AI_MODELS: tuple[str, ...] = ("gemini-3.8-flash",)
 KNOWN_DEFAULT_MODELS: tuple[dict[str, str], ...] = (
-    {"id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite (Fast Free-Tier Default)"},
-    {"id": "gemini-flash-lite-latest", "label": "Gemini Flash-Lite Latest"},
-    {"id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash"},
-    {"id": "gemini-flash-latest", "label": "Gemini Flash Latest"},
+    {"id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash (Recommended High-Accuracy Default)"},
+    {"id": "gemini-4-carbon", "label": "Gemini 4 Carbon (Strongest Flagship Pathology Reasoning)"},
+    {"id": "gemini-4-neon", "label": "Gemini 4 Neon (Frontier Fast Reasoning)"},
+    {"id": "gemini-4-argon", "label": "Gemini 4 Argon (Frontier Multimodal)"},
+    {"id": "gemini-4-hydrogen", "label": "Gemini 4 Hydrogen (Fast Frontier Efficiency)"},
     {"id": "gemini-pro-latest", "label": "Gemini Pro Latest"},
-    {"id": "gemini-4-argon", "label": "Gemini 4 Argon (Frontier)"},
+    {"id": "gemini-flash-latest", "label": "Gemini Flash Latest"},
+    {"id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite (Lightweight Low-Quota Option)"},
 )
 
 RESPONSE_SCHEMA: dict[str, Any] = {
@@ -264,6 +266,28 @@ def _http_json(
         return err.code, parsed
 
 
+def _rank_model_id(model_id: str) -> int:
+    order = [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-4-argon",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-pro-latest",
+        "gemini-flash-latest",
+        "gemini-3.5-flash-lite",
+    ]
+    if model_id in order:
+        return order.index(model_id)
+    if model_id.startswith("gemini-4"):
+        return 15
+    if model_id.startswith("gemini-3.8"):
+        return 20
+    if model_id.startswith("gemini-3"):
+        return 30
+    return 40
+
+
 def list_available_models(api_key: str, http_fn: Any = None) -> list[dict[str, str]]:
     clean_key = (api_key or "").strip()
     if not clean_key:
@@ -288,6 +312,7 @@ def list_available_models(api_key: str, http_fn: Any = None) -> list[dict[str, s
             and "computer-use" not in name
             and "customtools" not in name
             and not name.startswith("models/gemini-2.")
+            and not name.startswith("models/gemini-1.")
         ):
             mid = normalize_model_id(name)
             display = entry.get("displayName")
@@ -295,6 +320,7 @@ def list_available_models(api_key: str, http_fn: Any = None) -> list[dict[str, s
                 "id": mid,
                 "label": f"{display} ({mid})" if display else mid,
             })
+    models.sort(key=lambda m: (_rank_model_id(m["id"]), m["id"]))
     return models
 
 
@@ -319,7 +345,6 @@ def analyze_with_model(
 
     def _payload(use_schema: bool) -> dict[str, Any]:
         gen_cfg: dict[str, Any] = {
-            "temperature": 0.1,
             "responseMimeType": "application/json",
         }
         if use_schema:
@@ -352,7 +377,9 @@ def analyze_with_model(
 
     candidates = resp.get("candidates") or []
     parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
-    text_out = "\n".join(str(p.get("text", "")) for p in parts).strip()
+    answer_parts = [p for p in parts if not p.get("thought") and isinstance(p.get("text"), str)]
+    text_parts = answer_parts or [p for p in parts if isinstance(p.get("text"), str)]
+    text_out = "\n".join(str(p.get("text", "")) for p in text_parts).strip()
     parsed = extract_json_payload(text_out)
     return normalize_model_result(parsed, clean_model, elapsed_ms)
 
