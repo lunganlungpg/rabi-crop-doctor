@@ -4,7 +4,7 @@ test_ai_vision.py
 Unit tests for Python (`python/ai_vision.py`, `python/predict_image.py`) and
 JavaScript (`web/js/ai_vision.js`) multi-model Gemini Vision integration,
 consensus aggregation, schema-retry fallback, live model filtering, and
-offline ML+ANN fallback. Uses mocked HTTP/fetch handlers (no live API key needed).
+ICAR/KVK advisory lookup. Uses mocked HTTP/fetch handlers (no live API key needed).
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
 sys.path.insert(0, os.path.join(ROOT_DIR, "python"))
 
 from ai_vision import analyze_leaf_multi_model, list_available_models
-from predict_image import predict_leaf_image
+from predict_image import get_crop_advisory, predict_leaf_image
 
 
 def test_python_ai_multi_model_and_fallback() -> None:
@@ -100,17 +100,21 @@ def test_python_ai_multi_model_and_fallback() -> None:
     assert cons["confidence_pct"] == 92.0
     assert outcome["results"][2]["ok"] is False
 
-    # Verify automatic offline fallback when AI fails / no API key is present
+    # Verify clear error when no Gemini API key is supplied and offline advisory lookup works
     prev_env = os.environ.pop("GEMINI_API_KEY", None)
     try:
-        fallback = predict_leaf_image(sample_img, crop_filter="wheat", use_ai=True, api_key="")
-        assert fallback["source"] == "offline_ml_ann"
-        assert fallback["predicted_class"] == "wheat_yellow_rust"
-        assert "ai_fallback_reason" in fallback
+        try:
+            predict_leaf_image(sample_img, crop_filter="wheat", api_key="")
+            raise AssertionError("Expected ValueError when API key is missing")
+        except ValueError as exc:
+            assert "Gemini API key" in str(exc)
+
+        advisories = get_crop_advisory(class_id="wheat_yellow_rust")
+        assert len(advisories) == 1 and advisories[0]["crop"] == "wheat"
     finally:
         if prev_env is not None:
             os.environ["GEMINI_API_KEY"] = prev_env
-    print("1. Python AI multi-model + offline fallback tests PASSED")
+    print("1. Python Gemini AI multi-model + advisory tests PASSED")
 
 
 def test_js_ai_vision_module() -> None:

@@ -1,6 +1,6 @@
 # 🤝 Contributing to Rabi Crop Doctor (फसल मित्र)
 
-Thank you for helping build a free, reliable, offline crop disease tool for Indian farmers! Whether you are an **agronomist, plant pathologist, farmer-scout, translator, data scientist, or Android/web developer**, you are warmly welcome here.
+Thank you for helping build a free, reliable crop disease & field surveillance tool for Indian farmers! Whether you are an **agronomist, plant pathologist, farmer-scout, translator, data scientist, or Android/web developer**, you are warmly welcome here.
 
 Our core philosophy is **calm, sustainable, long-term collaboration** over a 1-year horizon — check [`ROADMAP.md`](ROADMAP.md) to see where we are headed!
 
@@ -13,8 +13,8 @@ Our core philosophy is **calm, sustainable, long-term collaboration** over a 1-y
 | **Agronomic Advisories & Hindi Review** | [`data/rabi_crops_knowledge.json`](data/rabi_crops_knowledge.json) | Plant pathology / Agronomy / Hindi |
 | **Regional Incidence Data** | [`data/rabi_field_incidence_india.csv`](data/rabi_field_incidence_india.csv) | Agricultural statistics / KVK survey data |
 | **New Translations** | `UI_TEXT` inside [`web/js/app.js`](web/js/app.js) | Regional Indian languages |
-| **ML / ANN Feature & Model Upgrades** | [`python/feature_extractor.py`](python/feature_extractor.py), [`python/train_and_evaluate.py`](python/train_and_evaluate.py) | Python, `scikit-learn`, `numpy` |
-| **Farmer Web UI & Android APK** | [`web/`](web/), [`android_build/`](android_build/) | HTML/CSS/JS or Android Java |
+| **Gemini Vision & Weather Risk** | [`web/js/ai_vision.js`](web/js/ai_vision.js), [`python/ai_vision.py`](python/ai_vision.py), [`web/js/weather_risk.js`](web/js/weather_risk.js) | JS / Python / Plant Epidemiology |
+| **Farmer Web UI & Android APK** | [`web/`](web/), [`android_build/`](android_build/) | HTML/CSS/JS, D3.js, or Android Java |
 
 ---
 
@@ -27,20 +27,19 @@ Our core philosophy is **calm, sustainable, long-term collaboration** over a 1-y
    ```
 2. **Make Small, Focused Changes.**
 3. **Sync & Verify Locally Before Opening a PR:**
-   - **Check Python ↔ JavaScript Numerical Parity & Epidemiology Math:**
+   - **Check Python tests & asset parity:**
      ```bash
      python tests/test_parity_and_pipeline.py
+     python tests/test_ai_vision.py
      ```
-   - **If you updated models (`android_models.json`) or knowledge JSON (`data/`):**
-     Rebuild the offline web bundle first:
+   - **If you updated knowledge JSON (`data/`) or sample assets:**
+     Rebuild the synced WebView data bundle and R CSVs first:
      ```bash
      python python/build_web_bundle.py
      ```
-   - **Check JS syntax:**
+   - **Check JS syntax and npm exports:**
      ```bash
-     node --check web/js/feature_extractor.js
-     node --check web/js/inference_engine.js
-     node --check web/js/app.js
+     npm run check && npm test
      ```
    - *(Optional if rebuilding Android APK)*:
      ```bash

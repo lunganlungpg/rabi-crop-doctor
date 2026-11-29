@@ -19,33 +19,39 @@ Everything inside **Rabi Crop Doctor** is structured so researchers, agronomists
 ## 2. Usage Examples by Language
 
 ### 🐍 Python Package (`rabi_crop_doctor`)
-Works both locally (with scikit-learn pickles) and from any fresh `pip install` (automatically falling back to pure-NumPy inference over bundled JSON weights):
+Provides Google Gemini Vision multi-model plant pathology diagnosis, bilingual ICAR/KVK crop advisories, and Wheeler PDI / regional India Rabi epidemiological summaries:
 
 ```python
 from rabi_crop_doctor import (
     predict_leaf_image,
+    get_crop_advisory,
     compute_field_survey_metrics,
     summarize_india_rabi_incidence,
 )
 
-# 1. Classify any leaf photo across all 4 ML & ANN models + Hybrid Ensemble
-result = predict_leaf_image("dataset_samples/wheat_yellow_rust_sample_1.png", crop_filter="wheat")
+# 1. Diagnose a leaf photo via Google Gemini Vision AI (uses GEMINI_API_KEY env var or api_key=)
+result = predict_leaf_image("kaggle_samples/wheat_yellow_rust.jpg", crop_filter="wheat")
 print(result["name_en"], result["confidence_pct"], result["severity_grade"])
 
-# 2. Compute Plot Disease Incidence (%) and Wheeler (1969) PDI (%)
+# 2. Look up ICAR/KVK advisory guidance offline
+advisory = get_crop_advisory("wheat_yellow_rust")
+print(advisory[0]["name_hi"], advisory[0]["action_en"])
+
+# 3. Compute Plot Disease Incidence (%) and Wheeler (1969) PDI (%)
 audit = compute_field_survey_metrics([
     {"is_healthy": True, "severity_pct": 0.5, "disease": "wheat_healthy"},
     {"is_healthy": False, "severity_pct": 18.0, "disease": "wheat_yellow_rust"},
 ])
 print(audit)
 
-# 3. Inspect regional Indian Rabi surveillance hotspots
+# 4. Inspect regional Indian Rabi surveillance hotspots
 print(summarize_india_rabi_incidence().head())
 ```
 
 **CLI Tool (installed automatically with `pip install`):**
 ```bash
-rabi-doctor dataset_samples/wheat_yellow_rust_sample_1.png --crop wheat
+rabi-doctor --advisory wheat_yellow_rust
+rabi-doctor kaggle_samples/wheat_yellow_rust.jpg --crop wheat --ai-models gemini-3.8-flash gemini-3.5-flash-lite
 ```
 
 ### 📊 R Companion Package (`rabidoctor`)
@@ -66,14 +72,14 @@ hotspots <- summarize_regional_incidence("Wheat")
 advisory <- get_rabi_advisory("wheat_yellow_rust", lang = "hi")
 ```
 
-### 🟨 Node.js / Browser Offline Inference (`@lunganlungpg/rabi-crop-doctor`)
-Executes the exact same 28 plant pathology computer vision features + 5 models with zero native bindings:
+### 🟨 Node.js / Browser Gemini Vision (`@lunganlungpg/rabi-crop-doctor`)
+Exposes multi-model Gemini Vision consensus helpers, ICAR/KVK bilingual knowledge base, and India Rabi incidence records with zero runtime dependencies:
 
 ```javascript
 const rabiDoctor = require("@lunganlungpg/rabi-crop-doctor");
-// Pass a flat 128x128x4 Uint8ClampedArray RGBA buffer:
-// const result = rabiDoctor.classifyLeafRGBA(rgbaBytes, "wheat");
-console.log("Supported classes:", rabiDoctor.getClasses());
+console.log("Default Gemini model:", rabiDoctor.DEFAULT_MODEL_ID);
+console.log("Supported knowledge classes:", rabiDoctor.getClasses());
+console.log("India surveillance rows:", rabiDoctor.loadIncidenceData().length);
 ```
 
 ---
@@ -82,12 +88,9 @@ console.log("Supported classes:", rabiDoctor.getClasses());
 
 | Layer | Package / Dependency | Version / Role |
 |:---|:---|:---|
-| **Python Core** | `numpy` | `>=1.26.0` — vectorized leaf synthesis, integral box blurs, matrix inference |
-| **Python Core** | `pandas` | `>=2.1.0` — feature tables (`crop_features_dataset.csv`) & incidence surveillance |
-| **Python Core** | `scipy` | `>=1.11.0` — scientific routines underpinning `scikit-learn` |
-| **Python ML/ANN** | `scikit-learn` | `>=1.4.0` — `RandomForestClassifier`, `SVC(kernel='rbf')`, `MLPClassifier` ANNs |
-| **Python Vision** | `pillow` | `>=10.0.0` — image loading, RGB conversion, 128×128 bilinear resizing, icon rendering |
-| **Python Plotting** | `matplotlib`, `plotly` | Optional (`[plots]`) — 300 DPI static publication charts & interactive HTML dashboards |
+| **Python Core** | `numpy`, `pandas` | `>=1.26.0`, `>=2.1.0` — India Rabi incidence tables (`rabi_field_incidence_india.csv`) & epidemiological calculations |
+| **Python Assets** | `pillow` | `>=10.0.0` — PWA / Android launcher icon generation (`build_apk.py`) |
+| **Python Plotting** | `matplotlib`, `plotly` | Optional (`[plots]`) — 300 DPI India incidence chart & interactive Plotly HTML dashboard |
 | **R Package** | `R`, `stats`, `utils` | `>=4.1.0` — zero-external-dependency epidemiological calculations |
-| **Node / Web** | Vanilla ES6 + Canvas API | Zero runtime npm dependencies (`feature_extractor.js`, `inference_engine.js`) |
-| **Android APK** | Android SDK 35 (`minSdk 21`), JDK 17 | Pure `android.jar` (`WebView`, `MediaStore`, `ExifInterface`, `ContentProvider`) |
+| **Web / PWA** | Vanilla ES6, D3.js v7, IndexedDB | Zero build-step frontend: Gemini REST client, local history (`history_store.js`), PDI charts (`pdi_chart.js`), Open-Meteo weather engine (`weather_risk.js`) |
+| **Android APK** | Android SDK 35 (`minSdk 21` / `compileSdk 36`), JDK 11+ | Pure framework (`WebView`, `CameraManager` torch, `LocationManager` coarse GPS, `PrintManager` A4 PDF, `MediaStore`) |

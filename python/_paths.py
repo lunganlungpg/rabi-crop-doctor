@@ -19,7 +19,7 @@ def get_project_root() -> str:
 
 def resolve_asset_path(*parts: str) -> str:
     """
-    Locate a bundled asset (`data/...` or `models/...`) across source checkout,
+    Locate a bundled asset (`data/...`) across source checkout,
     pip wheel `sys.prefix/share/rabi_crop_doctor`, or current working directory.
     """
     candidates = [

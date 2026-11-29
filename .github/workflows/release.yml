@@ -22,4 +22,4 @@ jobs:
           files: |
             RabiCropDoctor.apk
           generate_release_notes: true
-          name: "Rabi Crop Doctor ${{ github.ref_name }} — Offline ML + ANN Farmer APK"
+          name: "Rabi Crop Doctor ${{ github.ref_name }} — Gemini Vision & Field Survey APK"

@@ -2,81 +2,51 @@
 test_parity_and_pipeline.py
 ---------------------------
 End-to-end verification suite checking:
-1. Dataset integrity & class balance (1,440 samples, 12 classes).
-2. Python feature-extraction & sklearn vs pure-NumPy JSON fallback parity across all 12 classes.
-3. Field Disease Incidence (%) & Wheeler PDI math accuracy.
-4. Node.js npm entrypoint (`index.js`) Gemini AI & ICAR knowledge exports.
+1. ICAR/KVK crop knowledge base & India Rabi incidence CSV integrity.
+2. Field Disease Incidence (%) & Wheeler PDI math accuracy.
+3. Node.js npm entrypoint (`index.js`) Gemini AI, knowledge & incidence exports.
+4. Web (`web/`) and Android (`android_build/assets/`) byte-for-byte parity.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
-import pickle
 import subprocess
 import sys
-import numpy as np
-from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
 sys.path.insert(0, os.path.join(ROOT_DIR, "python"))
 
-from feature_extractor import extract_features_and_diagnostics
-from disease_incidence import compute_field_survey_metrics
-from generate_rabi_dataset import CLASSES
-from predict_image import _predict_mlp_json, _predict_rf_json, _predict_svm_json
+from disease_incidence import compute_field_survey_metrics, summarize_india_rabi_incidence
+
+
+def _dir_hashes(base_dir: str) -> dict[str, str]:
+    hashes: dict[str, str] = {}
+    for root, _, files in os.walk(base_dir):
+        for fname in files:
+            full = os.path.join(root, fname)
+            rel = os.path.relpath(full, base_dir).replace(os.sep, "/")
+            with open(full, "rb") as f:
+                hashes[rel] = hashlib.sha256(f.read()).hexdigest()
+    return hashes
 
 
 def test_pipeline() -> None:
-    print("1. Checking trained bundle & dataset artifacts...")
-    with open(os.path.join(ROOT_DIR, "models", "trained_models.pkl"), "rb") as f:
-        pkl_bundle = pickle.load(f)
-    with open(os.path.join(ROOT_DIR, "models", "evaluation_metrics.json"), "r", encoding="utf-8") as f:
-        eval_metrics = json.load(f)
-    with open(os.path.join(ROOT_DIR, "models", "android_models.json"), "r", encoding="utf-8") as f:
-        jbundle = json.load(f)
+    print("1. Checking ICAR/KVK crop knowledge base & incidence data...")
+    with open(os.path.join(ROOT_DIR, "data", "rabi_crops_knowledge.json"), "r", encoding="utf-8") as f:
+        kb = json.load(f)
+    classes = kb.get("classes", [])
+    assert len(classes) == 12
+    assert len(kb.get("crops", [])) == 4
 
-    assert eval_metrics["dataset"]["total_samples"] == 1440
-    assert len(eval_metrics["dataset"]["classes"]) == 12
-    ens_acc = eval_metrics["models"]["hybrid_ensemble"]["test_accuracy"]
-    assert ens_acc >= 0.85, f"Unexpected low ensemble accuracy: {ens_acc}"
-    print(f"   -> Dataset: 1440 samples | Ensemble Test Accuracy: {ens_acc*100:.2f}%")
+    inc_df = summarize_india_rabi_incidence()
+    assert len(inc_df) >= 14
+    print(f"   -> Knowledge classes: {len(classes)} | Crops: 4 | Incidence rows: {len(inc_df)}")
 
-    print("2. Checking Python sklearn vs Pure-NumPy JSON Inference Parity across 12 classes...")
-    mean = np.asarray(jbundle["scaler"]["mean"], dtype=np.float64)
-    scale = np.asarray(jbundle["scaler"]["scale"], dtype=np.float64)
-    max_prob_diff = {k: 0.0 for k in ["ann_mlp", "ann_deep", "random_forest", "svm_rbf"]}
-
-    for cls_name in CLASSES:
-        sample_path = os.path.join(ROOT_DIR, "dataset_samples", f"{cls_name}_sample_1.png")
-        with Image.open(sample_path) as img:
-            img_128 = img.convert("RGBA").resize((128, 128), Image.Resampling.BILINEAR)
-            rgb_arr = np.asarray(img_128, dtype=np.uint8)[:, :, :3]
-
-        py_diag = extract_features_and_diagnostics(rgb_arr)
-        assert py_diag["leaf_detected"], f"Leaf not detected for {cls_name}"
-
-        py_x_s = pkl_bundle["scaler"].transform(py_diag["features"].reshape(1, -1))
-        xs_json = (py_diag["features"] - mean) / scale
-        assert float(np.max(np.abs(py_x_s[0] - xs_json))) < 1e-4
-
-        json_probs = {
-            "ann_mlp": _predict_mlp_json(xs_json, jbundle["ann_mlp"]),
-            "ann_deep": _predict_mlp_json(xs_json, jbundle["ann_deep"]),
-            "random_forest": _predict_rf_json(xs_json, jbundle["random_forest"], len(CLASSES)),
-            "svm_rbf": _predict_svm_json(xs_json, jbundle["svm_rbf"], len(CLASSES)),
-        }
-        for k, jp in json_probs.items():
-            sp = pkl_bundle["models"][k].predict_proba(py_x_s)[0]
-            p_diff = float(np.max(np.abs(sp - jp)))
-            max_prob_diff[k] = max(max_prob_diff[k], p_diff)
-            assert p_diff < 2e-2, f"JSON fallback mismatch on {cls_name} ({k}): {p_diff}"
-
-    for k, d in max_prob_diff.items():
-        print(f"   -> Max {k:<16} sklearn-vs-JSON diff: {d:.2e}")
-
-    print("3. Verifying Disease Incidence & Wheeler PDI Math...")
+    print("2. Verifying Disease Incidence & Wheeler PDI Math...")
     survey = compute_field_survey_metrics([
         {"is_healthy": True, "severity_pct": 0.5, "disease": "wheat_healthy"},
         {"is_healthy": False, "severity_pct": 8.0, "disease": "wheat_yellow_rust"},
@@ -88,7 +58,7 @@ def test_pipeline() -> None:
     assert survey["pdi_pct"] == 20.0
     print(f"   -> Incidence: {survey['disease_incidence_pct']}% | PDI: {survey['pdi_pct']}% (PASSED)")
 
-    print("4. Verifying Node.js package (index.js) Gemini AI & ICAR knowledge exports...")
+    print("3. Verifying Node.js package (index.js) Gemini AI & ICAR knowledge exports...")
     node_pkg_script = r"""
 const pkg = require(process.argv[1]);
 const classes = pkg.getClasses();
@@ -96,7 +66,7 @@ const incidence = pkg.loadIncidenceData();
 if (!Array.isArray(classes) || classes.length !== 12) {
   throw new Error('Expected 12 knowledge classes, got ' + classes.length);
 }
-if (!Array.isArray(incidence) || incidence.length < 10) {
+if (!Array.isArray(incidence) || incidence.length < 14) {
   throw new Error('Expected incidence rows, got ' + incidence.length);
 }
 if (typeof pkg.analyzeLeafMultiModel !== 'function' || typeof pkg.listAvailableModels !== 'function') {
@@ -113,7 +83,13 @@ console.log(JSON.stringify({ classes: classes.length, incidenceRows: incidence.l
     pkg_out = json.loads(pkg_proc.stdout)
     assert pkg_out["classes"] == 12
     print(f"   -> Node Package Exports: {pkg_out} [PASSED]")
-    print("\nALL PYTHON, JSON FALLBACK, NODE PKG & EPIDEMIOLOGY TESTS PASSED!")
+
+    print("4. Verifying web/ <-> android_build/assets/ byte-for-byte parity...")
+    web_h = _dir_hashes(os.path.join(ROOT_DIR, "web"))
+    assets_h = _dir_hashes(os.path.join(ROOT_DIR, "android_build", "assets"))
+    assert web_h == assets_h, f"web/ vs android_build/assets/ mismatch: {set(web_h) ^ set(assets_h)}"
+    print(f"   -> Synced asset count: {len(web_h)} [PASSED]")
+    print("\nALL GEMINI AI, NODE PKG, EPIDEMIOLOGY & ASSET PARITY TESTS PASSED!")
 
 
 if __name__ == "__main__":
