@@ -71,6 +71,10 @@
       aiRemember: "Remember key on this device",
       aiVerifyBtn: "Verify Key & Load Models",
       aiModelsLbl: "Select 1 or more AI models (multi-model consensus)",
+      btnClearKey: "Clear",
+      aiGetKey: "Get API Key ↗",
+      btnAddModel: "+ Add",
+      customModelPlaceholder: "Custom model ID (e.g. gemini-4-carbon)",
       keyNeededTitle: "Gemini API Key Required",
       keyNeededDesc:
         "Enter your Gemini API key above to identify this leaf photo using Gemini AI Vision.",
@@ -123,6 +127,12 @@
         "Every completed Gemini AI leaf scan is automatically saved here (up to the 10 most recent) for instant offline browsing.",
       btnHistoryScan: "Scan a Leaf",
       guideHot: "India Rabi Disease Incidence Surveillance",
+      thGuideState: "State",
+      thGuideDisease: "Crop & Disease",
+      thGuidePeak: "Peak",
+      thGuideWeather: "Weather",
+      thGuideInc: "Incidence",
+      thGuidePdi: "PDI",
       nav_scan: "Scan Leaf",
       nav_history: "History",
       nav_survey: "Survey",
@@ -162,6 +172,10 @@
       aiRemember: "इस डिवाइस पर कुंजी याद रखें",
       aiVerifyBtn: "कुंजी जांचें व लाइव मॉडल लोड करें",
       aiModelsLbl: "1 या अधिक AI मॉडल चुनें (मल्टी-मॉडल सहमति)",
+      btnClearKey: "साफ़ करें",
+      aiGetKey: "API कुंजी पाएं ↗",
+      btnAddModel: "+ जोड़ें",
+      customModelPlaceholder: "कस्टम मॉडल ID (जैसे gemini-4-carbon)",
       keyNeededTitle: "जेमिनी API कुंजी आवश्यक है",
       keyNeededDesc:
         "इस पत्ती की फोटो की जेमिनी AI विज़न से पहचान करने के लिए ऊपर अपनी जेमिनी API कुंजी दर्ज करें।",
@@ -214,6 +228,12 @@
         "हर पूरी हुई जेमिनी AI पत्ती जांच स्वतः यहाँ सहेजी जाती है (पिछली 10 तक), जिन्हें आप कभी भी देख सकते हैं।",
       btnHistoryScan: "पत्ती जांचें",
       guideHot: "भारत के प्रमुख रबी रोग प्रकोप क्षेत्र",
+      thGuideState: "राज्य",
+      thGuideDisease: "फसल व रोग",
+      thGuidePeak: "चरम माह",
+      thGuideWeather: "मौसम",
+      thGuideInc: "प्रकोप",
+      thGuidePdi: "PDI",
       nav_scan: "जांच करें",
       nav_history: "इतिहास",
       nav_survey: "सर्वेक्षण",
@@ -550,6 +570,11 @@
     setText("lbl-ai-remember", t.aiRemember);
     setText("lbl-btn-ai-verify", t.aiVerifyBtn);
     setText("lbl-ai-models", t.aiModelsLbl);
+    setText("lbl-btn-clear-key", t.btnClearKey);
+    setText("lbl-ai-get-key", t.aiGetKey);
+    setText("lbl-btn-add-model", t.btnAddModel);
+    const customInput = document.getElementById("input-custom-model");
+    if (customInput) customInput.placeholder = t.customModelPlaceholder;
     setText("lbl-keyneeded-title", t.keyNeededTitle);
     setText("lbl-keyneeded-desc", t.keyNeededDesc);
     setText("lbl-btn-focus-key", t.btnFocusKey);
@@ -594,6 +619,12 @@
     setText("lbl-history-empty-desc", t.historyEmptyDesc);
     setText("lbl-btn-history-scan", t.btnHistoryScan);
     setText("lbl-guide-hotspots", t.guideHot);
+    setText("th-guide-state", t.thGuideState);
+    setText("th-guide-disease", t.thGuideDisease);
+    setText("th-guide-peak", t.thGuidePeak);
+    setText("th-guide-weather", t.thGuideWeather);
+    setText("th-guide-inc", t.thGuideInc);
+    setText("th-guide-pdi", t.thGuidePdi);
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
@@ -1008,36 +1039,57 @@
     const aiBars = document.getElementById("ai-model-bars");
     if (!aiBars) return;
 
+    const winnerId =
+      scan && scan.ai && scan.ai.consensus ? scan.ai.consensus.canonicalClassId : null;
+    const hi = currentLang === "hi";
+
     if (scan && scan.ai && Array.isArray(scan.ai.results) && scan.ai.results.length > 0) {
       if (emptyEl) emptyEl.classList.add("hidden");
       aiBars.innerHTML = "";
       scan.ai.results.forEach((r) => {
         const card = document.createElement("div");
-        card.className = "ai-model-card";
+        const isWinner = r.ok && winnerId && r.canonicalClassId === winnerId;
+        card.className =
+          "ai-model-card" +
+          (!r.ok ? " ai-model-card-error" : isWinner ? " ai-model-card-winner" : "");
         if (!r.ok) {
           card.innerHTML = `
-            <div class="bar-label">
-              <span><code>${escapeHtml(r.modelId)}</code></span>
-              <span class="pill-tag pill-critical">Error</span>
+            <div class="ai-model-head">
+              <div class="ai-model-id-group">
+                <code>${escapeHtml(r.modelId)}</code>
+              </div>
+              <span class="pill-tag pill-critical">${hi ? "त्रुटि" : "Error"}</span>
             </div>
             <div class="muted" style="margin-bottom:0;">${escapeHtml(r.error || "Request failed")}</div>
           `;
         } else {
-          const title = currentLang === "hi" ? r.diagnosisHi : r.diagnosisEn;
+          const title = hi ? r.diagnosisHi : r.diagnosisEn;
           const sevLabel = r.isHealthy ? "0%" : `${r.estimatedSeverityPct}% (G${r.severityGrade})`;
+          const matchBadge = isWinner
+            ? `<span class="pill-tag pill-safe">${hi ? "सहमति मेल" : "Consensus"}</span>`
+            : `<span class="pill-tag pill-watch">${hi ? "वैकल्पिक" : "Alternate"}</span>`;
           const reasonHtml = r.reasoningEn
             ? `<div class="ai-model-reason">${escapeHtml(r.reasoningEn)}</div>`
             : "";
           card.innerHTML = `
-            <div class="bar-label">
-              <span><code>${escapeHtml(r.modelId)}</code> · ${r.latencyMs} ms</span>
-              <span><strong>${escapeHtml(title)}</strong> (${r.confidencePct}%)</span>
+            <div class="ai-model-head">
+              <div class="ai-model-id-group">
+                <code>${escapeHtml(r.modelId)}</code>
+                <span class="ai-model-latency">${r.latencyMs} ms</span>
+              </div>
+              ${matchBadge}
+            </div>
+            <div class="ai-model-diag-row">
+              <strong>${escapeHtml(title)}</strong>
+              <span><strong>${r.confidencePct}%</strong></span>
             </div>
             <div class="bar-track">
-              <div class="bar-fill ann" style="width:${Math.min(100, r.confidencePct)}%"></div>
+              <div class="bar-fill ai-model" style="width:${Math.min(100, r.confidencePct)}%"></div>
             </div>
-            <div class="muted" style="margin:6px 0 0; font-size:0.76rem;">
-              Crop: <strong>${escapeHtml(r.detectedCrop)}</strong> · Class: <code>${escapeHtml(r.canonicalClassId)}</code> · Severity: <strong>${escapeHtml(sevLabel)}</strong>
+            <div class="ai-model-chips">
+              <span class="history-chip">${hi ? "फसल" : "Crop"}: <strong>${escapeHtml(r.detectedCrop)}</strong></span>
+              <span class="history-chip">${hi ? "वर्ग" : "Class"}: <code>${escapeHtml(r.canonicalClassId)}</code></span>
+              <span class="history-chip">${hi ? "तीव्रता" : "Severity"}: <strong>${escapeHtml(sevLabel)}</strong></span>
             </div>
             ${reasonHtml}
           `;
@@ -1210,7 +1262,14 @@
 
       const card = document.createElement("div");
       const isActive = Boolean(currentScan && currentScan.historyId === item.id);
-      card.className = "history-item" + (isActive ? " active-history" : "");
+      const sevBorderCls = !isLeaf
+        ? " is-watch"
+        : isHealthy
+        ? ""
+        : grade >= 2
+        ? " is-critical"
+        : " is-watch";
+      card.className = "history-item" + sevBorderCls + (isActive ? " active-history" : "");
       card.style.setProperty("--stagger", String(idx));
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
@@ -1649,24 +1708,36 @@
     if (!cardsDiv) return;
     cardsDiv.innerHTML = "";
     let cardIdx = 0;
+    const hi = currentLang === "hi";
     getBundle().knowledge.classes.forEach((c) => {
       if (filter !== "all" && c.crop !== filter) return;
       if (c.is_healthy) return;
       const card = document.createElement("div");
-      card.className = "card guide-disease-card";
+      card.className = `card guide-disease-card crop-${escapeHtml(c.crop || "wheat")}`;
       card.style.setProperty("--stagger", String(cardIdx++));
-      const title = currentLang === "hi" ? `${c.name_hi} (${c.name_en})` : c.name_en;
-      const symp = currentLang === "hi" ? c.symptoms_hi : c.symptoms_en;
-      const trig = currentLang === "hi" ? c.weather_trigger_hi : c.weather_trigger_en;
-      const acts = currentLang === "hi" ? c.action_hi : c.action_en;
+      const cropLbl = UI_TEXT[currentLang][`crop_${c.crop}`] || c.crop;
+      const title = hi ? `${c.name_hi} (${c.name_en})` : c.name_en;
+      const symp = hi ? c.symptoms_hi : c.symptoms_en;
+      const trig = hi ? c.weather_trigger_hi : c.weather_trigger_en;
+      const acts = hi ? c.action_hi : c.action_en;
+      const peakLbl = hi ? "चरम माह" : "Peak";
+      const etlLbl = hi ? "सीमा (ETL)" : "ETL";
+      const trigLbl = hi ? "अनुकूल मौसम" : "Weather Trigger";
+      const sympLbl = hi ? "प्रमुख लक्षण" : "Symptoms";
       card.innerHTML = `
-        <h3 class="section-title">${escapeHtml(title)}</h3>
-        <div class="badge-row">
-          <span class="badge">Peak: ${escapeHtml(c.peak_months)}</span>
-          <span class="badge">ETL: ${c.etl_pct}%</span>
+        <div class="guide-card-head">
+          <h3 class="section-title">${escapeHtml(title)}</h3>
+          <span class="pill-tag pill-info">${escapeHtml(cropLbl)}</span>
         </div>
-        <p class="guide-meta-line"><strong>Weather Trigger:</strong> ${escapeHtml(trig)}</p>
-        <p class="guide-meta-line"><strong>Symptoms:</strong> ${escapeHtml(symp)}</p>
+        ${c.pathogen ? `<div class="guide-pathogen-sub">${escapeHtml(c.pathogen)}</div>` : ""}
+        <div class="badge-row">
+          <span class="badge">${escapeHtml(peakLbl)}: ${escapeHtml(c.peak_months)}</span>
+          <span class="badge">${escapeHtml(etlLbl)}: ${c.etl_pct}%</span>
+        </div>
+        <div class="guide-meta-grid">
+          <div class="guide-meta-box"><span class="guide-meta-label">${escapeHtml(trigLbl)}</span>${escapeHtml(trig)}</div>
+          <div class="guide-meta-box"><span class="guide-meta-label">${escapeHtml(sympLbl)}</span>${escapeHtml(symp)}</div>
+        </div>
         <ul class="advisory-list">${acts.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul>
       `;
       cardsDiv.appendChild(card);

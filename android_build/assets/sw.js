@@ -1,4 +1,4 @@
-const CACHE_NAME = "rabi-crop-doctor-v9";
+const CACHE_NAME = "rabi-crop-doctor-v10";
 const ASSETS = [
   "./",
   "./index.html",

@@ -56,13 +56,6 @@
       <div class="hero-art-card stagger-item" style="--stagger: 0;">
         <img src="img/hero_rabi_banner.jpg" alt="Golden Indian Rabi winter crop fields at sunrise" class="hero-art-img" />
         <div class="hero-art-scrim" aria-hidden="true"></div>
-        <div class="hero-particles" aria-hidden="true">
-          <span class="mote mote-1"></span>
-          <span class="mote mote-2"></span>
-          <span class="mote mote-3"></span>
-          <span class="mote mote-4"></span>
-          <span class="mote mote-5"></span>
-        </div>
         <div class="hero-art-content">
           <div class="hero-kicker">
             <span class="live-dot" aria-hidden="true"></span>
@@ -118,7 +111,7 @@
         </div>
 
         <div class="action-row">
-          <button class="btn btn-primary btn-sheen" id="btn-camera" type="button">
+          <button class="btn btn-primary" id="btn-camera" type="button">
             <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             <span id="lbl-btn-camera">Take Photo</span>
           </button>
@@ -192,14 +185,14 @@
               <button type="button" class="btn-mini btn-icon-only" id="btn-toggle-key-vis" title="Show/Hide Key" aria-label="Show or hide API key">
                 <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
-              <button type="button" class="btn-mini btn-mini-danger" id="btn-clear-ai-key" title="Clear Key">Clear</button>
+              <button type="button" class="btn-mini btn-mini-danger" id="btn-clear-ai-key" title="Clear Key"><span id="lbl-btn-clear-key">Clear</span></button>
             </div>
             <div class="ai-key-meta">
               <label class="ai-remember-lbl" for="chk-ai-remember">
                 <input type="checkbox" id="chk-ai-remember" checked />
                 <span id="lbl-ai-remember">Remember key on this device</span>
               </label>
-              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ai-link">Get API Key ↗</a>
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ai-link" id="lbl-ai-get-key">Get API Key ↗</a>
             </div>
 
             <div class="ai-verify-row">
@@ -217,7 +210,7 @@
 
             <div class="ai-custom-row">
               <input type="text" id="input-custom-model" class="ai-input" placeholder="Custom model ID (e.g. gemini-4-carbon)" />
-              <button type="button" class="btn-mini" id="btn-add-custom-model">+ Add</button>
+              <button type="button" class="btn-mini" id="btn-add-custom-model"><span id="lbl-btn-add-model">+ Add</span></button>
             </div>
           </div>
         </details>
@@ -415,35 +408,39 @@
           <strong id="survey-risk-text">No scans recorded yet.</strong>
         </div>
 
-        <div class="toolbar-chips">
-          <button class="btn btn-outline btn-compact" id="btn-demo-survey" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-            <span id="lbl-btn-demo">Load 8-Leaf Demo</span>
-          </button>
-          <button class="btn btn-outline btn-compact" id="btn-save-snapshot" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span id="lbl-btn-snapshot">Save Snapshot</span>
-          </button>
-          <button class="btn btn-outline btn-compact" id="btn-export-csv" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="lbl-btn-csv">Export CSV</span>
-          </button>
-          <button class="btn btn-outline btn-compact" id="btn-export-json" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
-            <span id="lbl-btn-json">Export JSON</span>
-          </button>
-          <button class="btn btn-outline btn-compact" id="btn-share-report" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            <span id="lbl-btn-share">Share</span>
-          </button>
-          <button class="btn btn-outline btn-compact" id="btn-print-report" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span id="lbl-btn-print">Print PDF</span>
-          </button>
-          <button class="btn btn-danger-outline btn-compact" id="btn-clear-survey" type="button">
-            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            <span id="lbl-btn-clear">Clear</span>
-          </button>
+        <div class="survey-toolbar-stack">
+          <div class="survey-actions-primary">
+            <button class="btn btn-outline btn-compact" id="btn-demo-survey" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+              <span id="lbl-btn-demo">Load 8-Leaf Demo</span>
+            </button>
+            <button class="btn btn-outline btn-compact" id="btn-save-snapshot" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span id="lbl-btn-snapshot">Save Snapshot</span>
+            </button>
+            <button class="btn btn-danger-outline btn-compact" id="btn-clear-survey" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span id="lbl-btn-clear">Clear</span>
+            </button>
+          </div>
+          <div class="survey-actions-export">
+            <button class="btn btn-secondary btn-compact" id="btn-export-csv" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span id="lbl-btn-csv">Export CSV</span>
+            </button>
+            <button class="btn btn-secondary btn-compact" id="btn-export-json" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+              <span id="lbl-btn-json">Export JSON</span>
+            </button>
+            <button class="btn btn-secondary btn-compact" id="btn-share-report" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span id="lbl-btn-share">Share</span>
+            </button>
+            <button class="btn btn-primary btn-compact" id="btn-print-report" type="button">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span id="lbl-btn-print">Print PDF</span>
+            </button>
+          </div>
         </div>
 
         <!-- D3 Historical PDI Progression Line Chart -->
@@ -553,12 +550,12 @@
           <table>
             <thead>
               <tr>
-                <th>State</th>
-                <th>Crop &amp; Disease</th>
-                <th>Peak</th>
-                <th>Weather</th>
-                <th>Incidence</th>
-                <th>PDI</th>
+                <th id="th-guide-state">State</th>
+                <th id="th-guide-disease">Crop &amp; Disease</th>
+                <th id="th-guide-peak">Peak</th>
+                <th id="th-guide-weather">Weather</th>
+                <th id="th-guide-inc">Incidence</th>
+                <th id="th-guide-pdi">PDI</th>
               </tr>
             </thead>
             <tbody id="incidence-tbody"></tbody>
@@ -566,7 +563,7 @@
         </div>
       </div>
 
-      <div id="encyclopedia-cards"></div>
+      <div id="encyclopedia-cards" class="encyclopedia-grid"></div>
     </section>
   </main>
 
@@ -576,40 +573,42 @@
   <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
 
   <nav class="bottom-nav" aria-label="Primary navigation">
-    <div class="nav-slider-track" aria-hidden="true">
-      <div class="nav-slider-pill" id="nav-slider-pill"></div>
+    <div class="bottom-nav-inner">
+      <div class="nav-slider-track" aria-hidden="true">
+        <div class="nav-slider-pill" id="nav-slider-pill"></div>
+      </div>
+      <button class="nav-btn active" data-tab="tab-scan" data-index="0" type="button">
+        <span class="nav-ico-pill">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span class="nav-lbl" data-i18n="nav_scan">Scan Leaf</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-history" data-index="1" type="button">
+        <span class="nav-ico-pill">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span class="nav-badge hidden" id="nav-history-badge">0</span>
+        </span>
+        <span class="nav-lbl" data-i18n="nav_history">History</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-survey" data-index="2" type="button">
+        <span class="nav-ico-pill">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+        </span>
+        <span class="nav-lbl" data-i18n="nav_survey">Survey</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-lab" data-index="3" type="button">
+        <span class="nav-ico-pill">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        </span>
+        <span class="nav-lbl" data-i18n="nav_lab">Gemini Lab</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-guide" data-index="4" type="button">
+        <span class="nav-ico-pill">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span class="nav-lbl" data-i18n="nav_guide">Rabi Guide</span>
+      </button>
     </div>
-    <button class="nav-btn active" data-tab="tab-scan" data-index="0" type="button">
-      <span class="nav-ico-pill">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
-      </span>
-      <span class="nav-lbl" data-i18n="nav_scan">Scan Leaf</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-history" data-index="1" type="button">
-      <span class="nav-ico-pill">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
-        <span class="nav-badge hidden" id="nav-history-badge">0</span>
-      </span>
-      <span class="nav-lbl" data-i18n="nav_history">History</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-survey" data-index="2" type="button">
-      <span class="nav-ico-pill">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
-      </span>
-      <span class="nav-lbl" data-i18n="nav_survey">Survey</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-lab" data-index="3" type="button">
-      <span class="nav-ico-pill">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-      </span>
-      <span class="nav-lbl" data-i18n="nav_lab">Gemini Lab</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-guide" data-index="4" type="button">
-      <span class="nav-ico-pill">
-        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      </span>
-      <span class="nav-lbl" data-i18n="nav_guide">Rabi Guide</span>
-    </button>
   </nav>
 
   <script src="js/rabi_data.js"></script>
