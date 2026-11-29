@@ -12,7 +12,7 @@ Everything inside **Rabi Crop Doctor** is structured so researchers, agronomists
 | **R (Base R)** | `rabidoctor` | [`R-package/DESCRIPTION`](R-package/DESCRIPTION), [`R-package/R/`](R-package/R/) | `remotes::install_github("lunganlungpg/rabi-crop-doctor", subdir = "R-package")` |
 | **Node.js / GitHub npm** | `@lunganlungpg/rabi-crop-doctor` | [`package.json`](package.json), [`index.js`](index.js) | `npm install @lunganlungpg/rabi-crop-doctor` (GitHub Packages) |
 | **Container (OCI)** | `ghcr.io/lunganlungpg/rabi-crop-doctor` | [`Dockerfile`](Dockerfile), [`.github/workflows/packages.yml`](.github/workflows/packages.yml) | `docker pull ghcr.io/lunganlungpg/rabi-crop-doctor:latest` |
-| **Android APK** | `in.iasri.rabidoctor` | [`RabiCropDoctor.apk`](RabiCropDoctor.apk), [`android_build/`](android_build/) | Download from [GitHub Releases](https://github.com/lunganlungpg/rabi-crop-doctor/releases/latest) |
+| **Android APK** | `in.iasri.rabidoctor` | [`RabiCropDoctor.apk`](RabiCropDoctor.apk), [`android_build/`](android_build/) | Download from [GitHub Releases](https://github.com/lunganlungpg/rabi-crop-doctor/releases/latest). v1.0.3 needs Android 7.0+; uninstall older versions first ([details](README.md#-installing-the-apk--read-first--पहले-यह-पढ़ें)) |
 
 ---
 

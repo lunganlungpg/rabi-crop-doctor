@@ -4,13 +4,26 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-0EA5E9?style=flat&logo=github)](https://lunganlungpg.github.io/rabi-crop-doctor/)
-[![Download Android APK](https://img.shields.io/badge/Android%20APK-v1.0.2%20(822KB)-15803D.svg)](https://github.com/lunganlungpg/rabi-crop-doctor/releases/latest)
+[![Download Android APK](https://img.shields.io/badge/Android%20APK-v1.0.3%20(822KB)-15803D.svg)](https://github.com/lunganlungpg/rabi-crop-doctor/releases/latest)
 [![Packages Guide](https://img.shields.io/badge/Packages-Python%20%7C%20R%20%7C%20npm%20%7C%20Docker-8B5CF6.svg)](PACKAGES.md)
 [![CI Check](https://github.com/lunganlungpg/rabi-crop-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/lunganlungpg/rabi-crop-doctor/actions/workflows/ci.yml)
 [![1-Year Roadmap](https://img.shields.io/badge/Roadmap-2026--2027%20(1%20Year)-0284C7.svg)](ROADMAP.md)
 [![Co-Contributors Welcome](https://img.shields.io/badge/PRs%20%26%20Co--Contributors-Welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Bilingual](https://img.shields.io/badge/Language-English%20%7C%20हिन्दी-D97706.svg)](#key-features-for-farmers)
 [![AI Engine](https://img.shields.io/badge/AI-Google%20Gemini%20Vision-2563EB.svg)](#key-features-for-farmers)
+
+---
+
+## 📲 Installing the APK — Read First / पहले यह पढ़ें
+
+> [!WARNING]
+> **Updating from v1.0.2 or older? Uninstall the old app first.**
+> The v1.0.3 APK is signed with a new key, so Android will not install it as an update over an older Rabi Crop Doctor. Uninstall the old app, then install [`RabiCropDoctor.apk`](https://github.com/lunganlungpg/rabi-crop-doctor/releases/latest).
+> Uninstalling removes the saved diagnosis history, field survey and Gemini API key on the phone. Export your survey (CSV/JSON) first if you need it, and keep your API key handy to enter again.
+>
+> **Requires Android 7.0 (Nougat) or newer.** v1.0.3 will not install on Android 5.x or 6.x.
+>
+> **पुराना ऐप पहले हटाएं:** v1.0.2 या उससे पुराना फसल मित्र ऐप फोन में है तो पहले उसे अनइंस्टॉल करें, फिर नया APK इंस्टॉल करें। ऐसा करने से पुरानी जांचें, खेत सर्वे और जेमिनी API कुंजी मिट जाएगी — ज़रूरत हो तो सर्वे पहले CSV/JSON में सहेज लें और API कुंजी दोबारा डालें। **यह ऐप Android 7.0 या नए फोन पर ही चलेगा।**
 
 ---
 
