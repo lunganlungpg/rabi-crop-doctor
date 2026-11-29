@@ -2,32 +2,19 @@
  * index.js
  * --------
  * CommonJS entrypoint for the @lunganlungpg/rabi-crop-doctor npm package.
- * Exposes the exact 28-feature leaf pathology extractor and all 5 offline
- * classification engines (Deep ANN, MLP ANN, Random Forest, RBF-SVM, Hybrid)
- * without external runtime dependencies.
+ * Exposes the Gemini Vision multi-model plant pathology analyzer (`ai_vision.js`),
+ * ICAR/KVK bilingual crop disease knowledge base, and India Rabi field incidence data.
  */
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
 
-const featureExtractor = require("./web/js/feature_extractor.js");
-const inferenceEngine = require("./web/js/inference_engine.js");
+const aiVision = require("./web/js/ai_vision.js");
 
 let cachedModels = null;
 let cachedKnowledge = null;
-
-/**
- * Lazy-load exported offline JSON model weights (Scaler, MLP-ANN, Deep-ANN, RF, SVM).
- * @returns {object} Serialized model bundle
- */
-function loadModelBundle() {
-  if (!cachedModels) {
-    const p = path.join(__dirname, "models", "android_models.json");
-    cachedModels = JSON.parse(fs.readFileSync(p, "utf8"));
-  }
-  return cachedModels;
-}
+let cachedIncidence = null;
 
 /**
  * Lazy-load bilingual (EN/HI) ICAR/KVK Rabi crop disease knowledge base.
@@ -42,50 +29,58 @@ function loadKnowledgeBase() {
 }
 
 /**
- * Classify a 128x128 RGBA leaf image buffer using all offline ML & ANN engines.
- *
- * @param {Uint8ClampedArray|Uint8Array|number[]} rgbaData Flat 128*128*4 RGBA bytes
- * @param {string} [cropFilter="all"] Optional crop ('wheat'|'mustard'|'chickpea'|'potato'|'all')
- * @returns {object} Diagnostics, severity %, and model-by-model probability predictions
+ * Lazy-load regional India Rabi crop disease incidence surveillance CSV rows.
+ * @returns {Array<object>} Parsed incidence surveillance rows
  */
-function classifyLeafRGBA(rgbaData, cropFilter = "all") {
-  const diag = featureExtractor.extractFeaturesFromRGBA(
-    rgbaData,
-    featureExtractor.IMG_SIZE,
-    featureExtractor.IMG_SIZE
-  );
-  if (!diag.leafDetected) {
-    return {
-      leafDetected: false,
-      message: "Leaf not clearly detected. Center leaf in good daylight.",
-    };
+function loadIncidenceData() {
+  if (!cachedIncidence) {
+    const p = path.join(__dirname, "data", "rabi_field_incidence_india.csv");
+    const lines = fs.readFileSync(p, "utf8").trim().split(/\r?\n/);
+    if (lines.length < 2) {
+      cachedIncidence = [];
+    } else {
+      const headers = lines[0].split(",");
+      cachedIncidence = lines.slice(1).map((line) => {
+        const vals = line.split(",");
+        const row = {};
+        headers.forEach((h, i) => {
+          row[h] = vals[i] !== undefined ? vals[i] : "";
+        });
+        return row;
+      });
+    }
   }
-  const models = loadModelBundle();
-  const inference = inferenceEngine.predictAllModels(diag.features, models, cropFilter);
-  const winner = inference.predictions.hybrid_ensemble;
-  const kb = loadKnowledgeBase();
-  const classMeta = kb.classes.find((c) => c.id === winner.className) || {};
-
-  return {
-    leafDetected: true,
-    predictedClass: winner.className,
-    nameEn: classMeta.name_en || winner.className,
-    nameHi: classMeta.name_hi || "",
-    confidencePct: Math.round(winner.confidence * 10000) / 100,
-    estimatedSeverityPct: classMeta.is_healthy ? 0.0 : diag.estimatedSeverityPct,
-    severityGrade: classMeta.is_healthy ? 0 : diag.severityGrade,
-    predictions: inference.predictions,
-    features: diag.features,
-  };
+  return cachedIncidence;
 }
 
+/**
+ * Lazy-load optional Python-exported model metadata bundle if present.
+ * @returns {object} Serialized model bundle
+ */
+function loadModelBundle() {
+  if (!cachedModels) {
+    const p = path.join(__dirname, "models", "android_models.json");
+    cachedModels = JSON.parse(fs.readFileSync(p, "utf8"));
+  }
+  return cachedModels;
+}
+
+const DEFAULT_MODEL_ID =
+  Array.isArray(aiVision.DEFAULT_MODELS) && aiVision.DEFAULT_MODELS.length > 0
+    ? aiVision.DEFAULT_MODELS[0].id
+    : "gemini-3.8-flash";
+
 module.exports = {
-  IMG_SIZE: featureExtractor.IMG_SIZE,
-  FEATURE_NAMES: featureExtractor.FEATURE_NAMES,
-  extractFeaturesFromRGBA: featureExtractor.extractFeaturesFromRGBA,
-  predictAllModels: inferenceEngine.predictAllModels,
-  loadModelBundle,
+  aiVision,
+  DEFAULT_MODEL_ID,
+  DEFAULT_MODELS: aiVision.DEFAULT_MODELS,
+  listAvailableModels: aiVision.listAvailableModels,
+  analyzeWithModel: aiVision.analyzeWithModel,
+  analyzeLeafMultiModel: aiVision.analyzeLeafMultiModel,
+  buildPrompt: aiVision.buildPrompt,
+  buildConsensus: aiVision.buildConsensus,
   loadKnowledgeBase,
-  getClasses: () => loadModelBundle().classes,
-  classifyLeafRGBA,
+  loadIncidenceData,
+  loadModelBundle,
+  getClasses: () => loadKnowledgeBase().classes.map((c) => c.id),
 };
