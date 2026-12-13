@@ -1,2 +1,0 @@
-[console_scripts]
-rabi-doctor = rabi_crop_doctor.predict_image:cli_main
