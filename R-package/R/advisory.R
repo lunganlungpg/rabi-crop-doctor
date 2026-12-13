@@ -19,7 +19,9 @@ list_rabi_diseases <- function(crop = NULL) {
   if (!nzchar(csv_path) || !file.exists(csv_path)) {
     csv_path <- file.path("R-package", "inst", "extdata", "rabi_classes_advisory.csv")
   }
-  df <- utils::read.csv(csv_path, stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+  # encoding = "UTF-8" marks the Hindi text as UTF-8 without re-encoding it, so this
+  # also works in C/POSIX and Windows locales where fileEncoding = "UTF-8" fails.
+  df <- utils::read.csv(csv_path, stringsAsFactors = FALSE, encoding = "UTF-8")
   if (!is.null(crop)) {
     df <- df[tolower(df$crop) == tolower(crop), , drop = FALSE]
   }

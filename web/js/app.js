@@ -1658,7 +1658,8 @@
     let ratingSum = 0;
     surveyItems.forEach((it) => {
       if (!it.isHealthy) infected++;
-      ratingSum += it.grade;
+      // Older backups may lack a grade; count those as 0 instead of turning PDI into NaN.
+      ratingSum += Number(it.grade) || 0;
     });
     const incidence = (infected / n) * 100;
     const pdi = (ratingSum / (n * 5)) * 100;
@@ -1670,7 +1671,9 @@
         currentLang === "hi"
           ? "खेत स्वस्थ है — नियमित निगरानी रखें।"
           : "Healthy Plot — Continue routine weekly scouting.";
-    } else if (incidence < 10) {
+    } else if (incidence < 10 && pdi < 8) {
+      // Same bands as python/disease_incidence.py and the R package: a few badly
+      // damaged leaves (high PDI) should not be reported as "low watch".
       statusClass = "watch";
       statusText =
         currentLang === "hi"

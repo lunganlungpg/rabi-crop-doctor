@@ -53,6 +53,38 @@ Rabi season crops across northern, central, and eastern India (**Wheat, Mustard,
 
 ---
 
+## 🔬 How a Leaf Becomes an Action Plan
+
+```mermaid
+flowchart LR
+    A["📷 Leaf photo<br/>camera · gallery · sample"] --> B["🤖 Gemini Vision<br/>1 or more models in parallel"]
+    B --> E["⚖️ Consensus vote<br/>how many models agree"]
+    E --> D["🩺 Diagnosis + 0–5 grade<br/>EN / हिन्दी"]
+    F["🌦️ Open-Meteo<br/>temp · RH · dew point · 12 h peak"] --> G["🍄 Fungal spread risk"]
+    D --> H["📒 Field survey<br/>Incidence % · Wheeler PDI"]
+    G --> I["✅ IPM advice + KVK / 1800-180-1551"]
+    H --> I
+```
+
+## 🍄 Fungus Weather Calendar / फफूंद मौसम कैलेंडर
+
+The weather engine ([`web/js/weather_risk.js`](web/js/weather_risk.js)) raises the alarm when the air sits inside a disease's comfort zone. Here are those zones at a glance (🟧 = favourable temperature, scale 6 °C → 30 °C in 2 °C steps). If tonight is humid **and** your bar is orange, scout your field borders tomorrow morning.
+
+| Disease / रोग | Favourable temperature | Humidity trigger | 6 °C ··· 18 °C ··· 30 °C |
+|---|---|---|---|
+| Wheat Yellow Rust (गेहूँ पीला रतुआ) | 7–19 °C | ≥ 75% | ⬜🟧🟧🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ |
+| Wheat Brown Rust (गेहूँ भूरा रतुआ) | 15–26 °C | ≥ 75% | ⬜⬜⬜⬜⬜🟧🟧🟧🟧🟧🟧⬜⬜ |
+| Potato Late Blight (आलू पछेती झुलसा) | 10–22 °C | ≥ 80% | ⬜⬜🟧🟧🟧🟧🟧🟧🟧⬜⬜⬜⬜ |
+| Potato Early Blight (आलू अगेती झुलसा) | 18–30 °C | ≥ 72% | ⬜⬜⬜⬜⬜⬜🟧🟧🟧🟧🟧🟧🟧 |
+| Mustard Alternaria Blight (सरसों अल्टरनेरिया झुलसा) | 12–26 °C | ≥ 75% | ⬜⬜⬜🟧🟧🟧🟧🟧🟧🟧🟧⬜⬜ |
+| Mustard White Rust (सरसों सफेद रतुआ) | 10–22 °C | ≥ 78% | ⬜⬜🟧🟧🟧🟧🟧🟧🟧⬜⬜⬜⬜ |
+| Chickpea Ascochyta Blight (चना एस्कोकाइटा झुलसा) | 13–25 °C | ≥ 75% | ⬜⬜⬜⬜🟧🟧🟧🟧🟧🟧⬜⬜⬜ |
+| Chickpea Botrytis Gray Mold (चना बोट्राइटिस ग्रे मोल्ड) | 15–25 °C | ≥ 80% | ⬜⬜⬜⬜⬜🟧🟧🟧🟧🟧⬜⬜⬜ |
+
+> **Rule of thumb:** RH ≥ 85% (or a 12-hour peak ≥ 88%) is risky for *every* disease above. A small gap between air temperature and dew point means wet leaves, which is when spores germinate.
+
+---
+
 ## 📸 Real-Photo Reference & Regional Surveillance Data
 
 ### 1. Curated CC0-1.0 Wheat Sample Photos (`kaggle_samples/`)
