@@ -12,3 +12,6 @@ android_build/build/
 *.idsig
 *.log
 android_build/debug.keystore
+
+# Python packaging build output
+*.egg-info/
