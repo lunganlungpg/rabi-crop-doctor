@@ -28,6 +28,9 @@ severity_to_grade <- function(severity_pct) {
   }
   vapply(severity_pct, function(pct) {
     if (is.na(pct)) return(NA_integer_)
+    if (pct < 0 || pct > 100) {
+      stop("severity must be a percentage from 0 to 100.", call. = FALSE)
+    }
     if (pct <= 2.0) return(0L)
     if (pct <= 10.0) return(1L)
     if (pct <= 25.0) return(2L)
@@ -49,10 +52,11 @@ severity_to_grade <- function(severity_pct) {
 #' evaluate_etl_risk(incidence_pct = 28.0, pdi_pct = 16.5)
 #' @export
 evaluate_etl_risk <- function(incidence_pct, pdi_pct) {
-  if (is.na(incidence_pct) || incidence_pct == 0.0) {
+  if (is.na(incidence_pct)) return("No Data")
+  if (incidence_pct == 0.0) {
     return("Healthy / Safe")
   }
-  if (incidence_pct < 10.0 && pdi_pct < 8.0) {
+  if (incidence_pct < 10.0 && !is.na(pdi_pct) && pdi_pct < 8.0) {
     return("Low Watch (Monitor Borders)")
   }
   if (incidence_pct < 25.0) {
@@ -70,10 +74,13 @@ evaluate_etl_risk <- function(incidence_pct, pdi_pct) {
 #' @param is_healthy Logical vector (\code{TRUE} for healthy leaf, \code{FALSE} for diseased).
 #' @param severity_pct Numeric vector of leaf lesion area percentages (0--100).
 #' @param disease Optional character vector of diagnosed disease IDs.
-#' @param max_scale Integer maximum rating grade (default \code{5L}).
+#' @param max_scale Integer maximum rating grade. The grades run from 0 to 5, so no
+#'   other value fits.
 #' @return Named list containing \code{total_inspected}, \code{infected_count},
 #'   \code{disease_incidence_pct}, \code{pdi_pct}, \code{mean_severity_pct},
-#'   \code{risk_level}, and \code{disease_counts}.
+#'   \code{risk_level}, \code{disease_counts}, \code{not_judged} (leaves without a
+#'   verdict, left out of everything) and \code{without_severity} (diseased leaves
+#'   that count for the incidence, but not for the PDI).
 #' @examples
 #' compute_field_incidence(
 #'   is_healthy = c(TRUE, FALSE, FALSE, TRUE),
@@ -86,6 +93,20 @@ compute_field_incidence <- function(is_healthy, severity_pct, disease = NULL, ma
   if (n_total != length(severity_pct)) {
     stop("'is_healthy' and 'severity_pct' must have equal length.", call. = FALSE)
   }
+  if (max_scale != 5) {
+    stop("The grades run from 0 to 5, so 'max_scale' must be 5.", call. = FALSE)
+  }
+  verdict <- as.logical(is_healthy)
+  if (any(is.na(verdict) & !is.na(is_healthy) & nzchar(as.character(is_healthy)))) {
+    stop("'is_healthy' must be TRUE or FALSE.", call. = FALSE)
+  }
+  # Leaves without a verdict are left out of everything
+  judged <- !is.na(verdict)
+  not_judged <- sum(!judged)
+  is_healthy <- verdict[judged]
+  severity_pct <- as.numeric(severity_pct)[judged]
+  if (!is.null(disease)) disease <- disease[judged]
+  n_total <- sum(judged)
   if (n_total == 0L) {
     return(list(
       total_inspected = 0L,
@@ -94,18 +115,22 @@ compute_field_incidence <- function(is_healthy, severity_pct, disease = NULL, ma
       pdi_pct = 0.0,
       mean_severity_pct = 0.0,
       risk_level = "No Data",
-      disease_counts = integer(0)
+      disease_counts = integer(0),
+      not_judged = as.integer(not_judged),
+      without_severity = 0L
     ))
   }
 
-  is_healthy <- as.logical(is_healthy)
+  severity_to_grade(severity_pct[!is_healthy])  # refuses values outside 0 to 100
   # Trace infections (<2%) on explicitly diseased leaves still count as Grade 1 in Wheeler PDI
   effective_sev <- ifelse(is_healthy, 0.0, pmax(as.numeric(severity_pct), 2.5))
   grades <- ifelse(is_healthy, 0L, severity_to_grade(effective_sev))
+  # A diseased leaf without a severity counts for the incidence only
+  rated <- sum(!is.na(grades))
 
-  infected <- sum(!is_healthy, na.rm = TRUE)
+  infected <- sum(!is_healthy)
   incidence_pct <- (infected / n_total) * 100.0
-  pdi_pct <- (sum(grades, na.rm = TRUE) / (n_total * as.numeric(max_scale))) * 100.0
+  pdi_pct <- (sum(grades, na.rm = TRUE) / (rated * as.numeric(max_scale))) * 100.0
   mean_sev <- mean(ifelse(is_healthy, 0.0, as.numeric(severity_pct)), na.rm = TRUE)
 
   counts <- if (is.null(disease)) integer(0) else table(as.character(disease))
@@ -117,7 +142,9 @@ compute_field_incidence <- function(is_healthy, severity_pct, disease = NULL, ma
     pdi_pct = round(pdi_pct, 2),
     mean_severity_pct = round(mean_sev, 2),
     risk_level = evaluate_etl_risk(incidence_pct, pdi_pct),
-    disease_counts = counts
+    disease_counts = counts,
+    not_judged = as.integer(not_judged),
+    without_severity = as.integer(n_total - rated)
   )
 }
 
