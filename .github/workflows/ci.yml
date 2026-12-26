@@ -43,6 +43,7 @@ jobs:
         run: |
           python tests/test_parity_and_pipeline.py
           python tests/test_ai_vision.py
+          python tests/test_incidence.py
 
   verify-r-package:
     runs-on: ubuntu-latest

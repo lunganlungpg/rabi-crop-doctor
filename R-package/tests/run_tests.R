@@ -17,6 +17,19 @@ stopifnot(res$infected_count == 2L)
 stopifnot(abs(res$disease_incidence_pct - 50.0) < 1e-6)
 stopifnot(abs(res$pdi_pct - 20.0) < 1e-6)
 
+# 2b. Missing values: no verdict = left out; no severity = incidence only
+gaps <- compute_field_incidence(c(FALSE, FALSE, TRUE, NA), c(5, NA, 0, 80))
+stopifnot(gaps$total_inspected == 3L, gaps$not_judged == 1L, gaps$without_severity == 1L)
+stopifnot(abs(gaps$disease_incidence_pct - 66.67) < 1e-6)
+stopifnot(abs(gaps$pdi_pct - 10) < 1e-6)  # grades 1 and 0 of 5
+text <- compute_field_incidence(c("False", "TRUE"), c(40, 0))
+stopifnot(text$disease_incidence_pct == 50, text$pdi_pct == 30)
+refused <- function(expr) inherits(try(expr, silent = TRUE), "try-error")
+stopifnot(refused(compute_field_incidence(FALSE, 140)))
+stopifnot(refused(compute_field_incidence("perhaps", 10)))
+stopifnot(refused(compute_field_incidence(FALSE, 10, max_scale = 9)))
+stopifnot(compute_field_incidence(NA, 10)$risk_level == "No Data")
+
 # 3. Bundled regional surveillance table check
 surv <- summarize_regional_incidence()
 stopifnot(nrow(surv) >= 14L)

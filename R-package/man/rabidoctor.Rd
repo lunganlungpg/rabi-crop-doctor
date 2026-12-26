@@ -31,7 +31,7 @@ get_rabi_advisory(class_id, lang = c("en", "hi"))
 \item{pdi_pct}{Numeric Wheeler Percent Disease Index (0--100).}
 \item{is_healthy}{Logical vector indicating healthy (\code{TRUE}) vs infected (\code{FALSE}) leaves.}
 \item{disease}{Optional character vector of diagnosed disease IDs.}
-\item{max_scale}{Integer maximum rating grade (default \code{5L}).}
+\item{max_scale}{Integer maximum rating grade. The grades run from 0 to 5, so no other value fits.}
 \item{crop}{Optional crop name filter (\code{"wheat"}, \code{"mustard"}, \code{"chickpea"}, \code{"potato"}).}
 \item{class_id}{Character class ID such as \code{"wheat_yellow_rust"}.}
 \item{lang}{Character language code: \code{"en"} or \code{"hi"}.}
