@@ -57,6 +57,7 @@ Roadmap = "https://github.com/lunganlungpg/rabi-crop-doctor/blob/main/ROADMAP.md
 
 [project.scripts]
 rabi-doctor = "rabi_crop_doctor.predict_image:cli_main"
+rabi-photo-check = "rabi_crop_doctor.field_photo_intake:cli_main"
 
 [tool.setuptools]
 package-dir = { "rabi_crop_doctor" = "python" }

@@ -36,6 +36,9 @@ jobs:
           python python/disease_incidence.py
           rabi-doctor --advisory wheat_yellow_rust
 
+      - name: Check contributed field photos
+        run: rabi-photo-check data/custom
+
       - name: Verify JavaScript & npm package exports
         run: npm run check && npm test
 
@@ -44,6 +47,7 @@ jobs:
           python tests/test_parity_and_pipeline.py
           python tests/test_ai_vision.py
           python tests/test_incidence.py
+          python tests/test_field_photo_intake.py
 
   verify-r-package:
     runs-on: ubuntu-latest
