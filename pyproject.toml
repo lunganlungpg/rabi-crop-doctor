@@ -47,7 +47,9 @@ dependencies = [
 [project.optional-dependencies]
 plots = ["matplotlib>=3.8.0", "plotly>=5.18.0"]
 dev = ["pytest>=7.4.0"]
-all = ["matplotlib>=3.8.0", "plotly>=5.18.0", "pytest>=7.4.0"]
+# kagglesdk needs Python 3.11 or newer
+kaggle = ["kagglesdk>=0.1.38,<0.2"]
+all = ["matplotlib>=3.8.0", "plotly>=5.18.0", "pytest>=7.4.0", "kagglesdk>=0.1.38,<0.2; python_version >= '3.11'"]
 
 [project.urls]
 Homepage = "https://lunganlungpg.github.io/rabi-crop-doctor/"
@@ -57,6 +59,7 @@ Roadmap = "https://github.com/lunganlungpg/rabi-crop-doctor/blob/main/ROADMAP.md
 
 [project.scripts]
 rabi-doctor = "rabi_crop_doctor.predict_image:cli_main"
+rabi-kaggle-sample = "rabi_crop_doctor.kaggle_sample:cli_main"
 
 [tool.setuptools]
 package-dir = { "rabi_crop_doctor" = "python" }

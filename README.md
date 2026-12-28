@@ -98,6 +98,25 @@ Real field and close-up Wheat pathology sample photos from [`jawadali1045/20k-mu
 | **Wheat Aphid** | **Wheat Mite** | **Wheat Stem Fly** | **Quick Try (CLI)** |
 | [<img src="kaggle_samples/wheat_aphid.jpg" width="180" alt="Wheat Aphid" />](kaggle_samples/wheat_aphid.jpg)<br>`wheat_aphid` | [<img src="kaggle_samples/wheat_mite.jpg" width="180" alt="Wheat Mite" />](kaggle_samples/wheat_mite.jpg)<br>`wheat_mite` | [<img src="kaggle_samples/wheat_stem_fly.jpg" width="180" alt="Wheat Stem Fly" />](kaggle_samples/wheat_stem_fly.jpg)<br>`wheat_stem_fly` | Browse all 11 sample photos in [`kaggle_samples/`](kaggle_samples/) |
 
+#### Get more labelled photos from Kaggle (optional)
+`rabi-kaggle-sample` saves a small set of labelled photos, so you can compare Gemini's diagnosis with a known answer. It reads the dataset's index and downloads only the photos it picks, not the whole 2.5 GB archive. It needs Python 3.11 or newer.
+
+```bash
+pip install "rabi-crop-doctor[kaggle] @ git+https://github.com/lunganlungpg/rabi-crop-doctor.git"
+
+rabi-kaggle-sample --dry-run                       # show how folders map to the app's ids, save nothing
+rabi-kaggle-sample --per-class 5 --out my_sample   # 5 photos of each class
+rabi-doctor my_sample/wheat_yellow_rust/<file>.jpg --crop wheat
+```
+
+- **What you get:** one folder for each class, `labels.csv` (class id, original path, train/validation split, checksum) and `source.json` (dataset, version, licence, seed). The same dataset version, `--seed` and `--per-class` give the same photos again.
+- **Credentials:** the default dataset is public and needs no account. If Kaggle limits or refuses your requests, create a token at [kaggle.com/settings/api](https://www.kaggle.com/settings/api) and set it as `KAGGLE_API_TOKEN`, or save it in `~/.kaggle/access_token`. Never commit a token.
+- **Crops:** the default dataset has 11 wheat classes and no mustard, chickpea or potato. In `labels.csv`, `has_app_advisory` is `False` for classes the app has no ICAR/KVK advice for, such as `wheat_scab`.
+- **Other datasets:** use `--dataset owner/name`, or `--from-dir folder` for one you already unpacked. Folders of other crops are skipped. Label an unclear folder with `--map "Karnal bunt=wheat_karnal_bunt"`. Check the dataset's licence before you share its photos.
+- **Labels to double-check:** the labels are the dataset author's. In the photos we looked at, `wheat_flag_smut` shows black, smutted heads (typical of loose smut; flag smut stripes the leaves) and `wheat_stem_fly` shows sawflies. Gemini may be right when it disagrees with these two.
+- **Licence:** Kaggle lists the dataset as CC0, but its author collected some photos from websites and a few carry stock-photo or website watermarks. Use the samples for private testing and check a photo's origin before you publish it.
+- **Limits:** a few photos per class is a spot check, not an accuracy figure.
+
 ### 2. Indian Rabi Belt Disease Incidence & Weather Triggers
 Regional disease incidence (%) and Wheeler PDI metrics across major Rabi-producing states (`data/rabi_field_incidence_india.csv`):
 
@@ -127,6 +146,7 @@ rabi_crop_doctor/
 ├── python/
 │   ├── ai_vision.py                   # Google Gemini Vision REST client & multi-model consensus
 │   ├── predict_image.py               # `rabi-doctor` CLI for Gemini Vision & offline KVK advisories
+│   ├── kaggle_sample.py               # Optional `rabi-kaggle-sample` CLI: small labelled photo sets from Kaggle
 │   ├── disease_incidence.py           # Plot Disease Incidence (%) & Wheeler PDI epidemiological engine
 │   ├── build_web_bundle.py            # Syncs web/js/rabi_data.js and R-package extdata CSVs
 │   ├── generate_plots.py              # 300 DPI India Rabi epidemiological incidence plot
@@ -137,6 +157,7 @@ rabi_crop_doctor/
 ├── plots/                             # India Rabi epidemiological chart & Plotly HTML dashboard
 └── tests/
     ├── test_ai_vision.py              # Python & JS multi-model Gemini Vision + advisory tests
+    ├── test_kaggle_sample.py          # Kaggle folder mapping & sampling tests (no account needed)
     └── test_parity_and_pipeline.py    # Knowledge/incidence, Node package & web/android asset parity tests
 ```
 
@@ -174,6 +195,7 @@ python verify_apk.py
 npm run check && npm test
 python tests/test_parity_and_pipeline.py
 python tests/test_ai_vision.py
+python tests/test_kaggle_sample.py
 ```
 
 ---

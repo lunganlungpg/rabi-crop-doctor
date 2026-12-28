@@ -29,6 +29,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install --no-deps .
+          pip install requests  # for the Kaggle archive test, which only talks to localhost
 
       - name: Validate agronomic JSON, incidence script & package CLI advisory
         run: |
@@ -44,6 +45,7 @@ jobs:
           python tests/test_parity_and_pipeline.py
           python tests/test_ai_vision.py
           python tests/test_incidence.py
+          python tests/test_kaggle_sample.py
 
   verify-r-package:
     runs-on: ubuntu-latest
