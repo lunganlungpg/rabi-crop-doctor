@@ -18,6 +18,21 @@ Our core philosophy is **calm, sustainable, long-term collaboration** over a 1-y
 
 ---
 
+## 📷 Contributing Field Photos
+
+Real winter leaf photos of Wheat, Mustard, Chickpea, and Potato help us check the app against field conditions:
+
+1. Share only photos you took or have permission to contribute, with the field owner's consent. Keep people, names, and phone numbers out of the picture.
+2. Add a photo only when a qualified reviewer has confirmed the diagnosis. If it is uncertain, open an issue instead.
+3. Put it in the matching folder, for example `data/custom/wheat_yellow_rust/`. The folder names and photo rules are in [`data/custom/README.md`](data/custom/README.md).
+4. Remove location and other metadata, and check the photos (CI runs the same check):
+   ```bash
+   python python/field_photo_intake.py --strip-metadata
+   ```
+5. In the pull request, mention the lighting and the broad state or region, never the exact location.
+
+---
+
 ## 🔀 Simple Co-Contributor Git Workflow
 
 1. **Fork or Create a Feature Branch** from `main`:
@@ -31,6 +46,7 @@ Our core philosophy is **calm, sustainable, long-term collaboration** over a 1-y
      ```bash
      python tests/test_parity_and_pipeline.py
      python tests/test_ai_vision.py
+     python tests/test_field_photo_intake.py
      ```
    - **If you updated knowledge JSON (`data/`) or sample assets:**
      Rebuild the synced WebView data bundle and R CSVs first:

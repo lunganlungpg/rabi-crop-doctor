@@ -127,6 +127,7 @@ rabi_crop_doctor/
 ├── python/
 │   ├── ai_vision.py                   # Google Gemini Vision REST client & multi-model consensus
 │   ├── predict_image.py               # `rabi-doctor` CLI for Gemini Vision & offline KVK advisories
+│   ├── field_photo_intake.py          # `rabi-photo-check` CLI for contributed photos in data/custom/
 │   ├── disease_incidence.py           # Plot Disease Incidence (%) & Wheeler PDI epidemiological engine
 │   ├── build_web_bundle.py            # Syncs web/js/rabi_data.js and R-package extdata CSVs
 │   ├── generate_plots.py              # 300 DPI India Rabi epidemiological incidence plot
@@ -134,6 +135,7 @@ rabi_crop_doctor/
 ├── web/                               # Bilingual PWA & WebView bundle (Gemini AI, D3 PDI, Weather, History)
 ├── kaggle_samples/                    # Curated CC0-1.0 real Wheat sample photos for Gemini testing
 ├── data/                              # Bilingual ICAR/KVK knowledge JSON & India incidence dataset CSV
+│   └── custom/                        # Contributed field photos, one folder per crop condition
 ├── plots/                             # India Rabi epidemiological chart & Plotly HTML dashboard
 └── tests/
     ├── test_ai_vision.py              # Python & JS multi-model Gemini Vision + advisory tests
